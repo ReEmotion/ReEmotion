@@ -18,23 +18,6 @@ Rather than relying on on-the-fly JIT compilation on a constrained device, ReEmo
 3. **Dynamic Code Capture**:
    - Any uncompiled PS2 code reached by the interpreter is automatically saved beside the package, so the next offline AOT build can pick it up and compile it natively too.
 
-### Custom LLVM Optimization Passes
-
-On top of standard LLVM `-O2`/`-O3` optimizations, ReEmotion runs a suite of PS2-specific LLVM passes in [`src/aot/passes/`](src/aot/passes/) tailored for ahead-of-time native execution performance:
-
-| Optimization Pass | What It Does |
-| --- | --- |
-| **Memory Access Specialization** | Proves constant and bounded memory addresses against the PS2 memory map, replacing dynamic address-translation helpers with direct native loads and stores. |
-| **Code-Page Guard Specialization** | Specializes self-modifying/overlay code checks per page range so hot code avoids redundant validation overhead. |
-| **Indirect Branch & Return Prediction** | Discovers likely indirect jump targets and function return sites ahead of time, keeping control flow inside native code instead of falling back to a generic dispatcher. |
-| **Thread Entry Discovery** | Traces startup code to discover guest thread entry points ahead of time so spawned PS2 threads run compiled native code immediately. |
-| **Syscall Specialization** | Resolves constant PS2 syscall IDs via dataflow analysis and replaces generic syscall dispatch with direct calls to specialized HLE handlers. |
-| **Integer Instruction Specialization** | Specializes EE integer multiply/divide and `HI`/`LO` register sequences into cleaner inline LLVM IR. |
-| **Passive Wait-Loop Acceleration** | Detects provably passive hardware polling loops (VBlank, interrupt, and IPU busy-waits) and advances device events directly instead of spinning the host CPU. |
-| **Bitstream Refill Recognition** | Recognizes hot bitstream-refill loops used in media decoding and lowers them to a fast native helper while preserving cycle accounting. |
-| **Compile-Time Cycle Budgeting** | Pre-computes block-level EE/IOP cycle costs at compile time and splits budget checks into an inlineable fast path and a cold boundary path. |
-| **Vector-Register Call Preservation** | Generates vector-preserving wrappers for cold guard calls inside hot loops on `x86_64` and `aarch64`, avoiding unnecessary SIMD register spills. |
-
 ## Runtime Architecture
 
 ![Multi-Thread Architecture Designed for Quad-Core SoCs](doc/assets/runtime-architecture.svg)
