@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 495" width="1120" height="495" role="img" aria-label="ReEmotion Multi-Core Runtime Architecture">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090f1d"/>
+      <stop offset="100%" stop-color="#0e172a"/>
+    </linearGradient>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="495" rx="16" fill="url(#bg)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="38" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700" fill="#f8fafc">Multi-Thread Architecture (Designed for Quad-Core SoCs)</text>
+  <text x="32" y="58" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#94a3b8">Each subsystem is owned by a single thread and communicates through bounded lock-free queues — keeping synchronization simple and predictable.</text>
+
+  <!-- CORE 1: MAIN THREAD (LEFT) -->
+  <g transform="translate(28, 80)">
+    <rect width="310" height="380" rx="12" fill="#072227" fill-opacity="0.72" stroke="#10b981" stroke-width="1.5"/>
+    <rect x="14" y="14" width="282" height="34" rx="8" fill="#064e3b"/>
+    <text x="155" y="36" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#a7f3d0">Core 1 · Display &amp; Input (Main)</text>
+
+    <rect x="16" y="62" width="278" height="78" rx="8" fill="#0d2933" stroke="#14b8a6" stroke-width="1.1"/>
+    <text x="155" y="85" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#f1f5f9">SDL2 Window &amp; Controls</text>
+    <text x="155" y="105" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#cbd5e1">Keyboard → DualShock 2 input</text>
+    <text x="155" y="123" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11" fill="#94a3b8">Window events &amp; pause / resume</text>
+
+    <rect x="16" y="154" width="278" height="84" rx="8" fill="#0d2933" stroke="#14b8a6" stroke-width="1.1"/>
+    <text x="155" y="177" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#f1f5f9">Graphics Synthesizer (GS)</text>
+    <text x="155" y="197" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#cbd5e1">Decodes PS2 drawing commands</text>
+    <text x="155" y="216" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11" fill="#94a3b8">Batches primitives &amp; manages caches</text>
+
+    <rect x="16" y="252" width="278" height="112" rx="8" fill="#062c22" stroke="#34d399" stroke-width="1.3"/>
+    <text x="155" y="275" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#6ee7b7">Hardware Vulkan Renderer</text>
+    <text x="155" y="296" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#cbd5e1">GPU-side VRAM, textures &amp; depth</text>
+    <text x="155" y="315" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#cbd5e1">Bob deinterlacing for smooth menus</text>
+    <text x="155" y="339" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11" fill="#34d399">Direct swapchain display output</text>
+  </g>
+
+  <!-- CORE 2: EE / IOP WORKER (CENTER) -->
+  <g transform="translate(422, 80)">
+    <rect width="326" height="380" rx="12" fill="#0d1b36" fill-opacity="0.8" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="14" y="14" width="298" height="34" rx="8" fill="#1e3a8a"/>
+    <text x="163" y="36" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#bae6fd">Core 2 · Main CPU &amp; System</text>
+
+    <rect x="16" y="62" width="294" height="96" rx="8" fill="#132445" stroke="#38bdf8" stroke-width="1.1"/>
+    <text x="163" y="84" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#f1f5f9">Emotion Engine (EE) &amp; HLE Kernel</text>
+    <text x="163" y="104" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#cbd5e1">Pre-compiled AOT + Interpreter + VU0</text>
+    <text x="163" y="123" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#cbd5e1">Built-in HLE OS (no PS2 BIOS needed)</text>
+    <text x="163" y="142" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11" fill="#7dd3fc">PS2 threads, timers &amp; graphics arbiter</text>
+
+    <rect x="16" y="170" width="294" height="94" rx="8" fill="#132445" stroke="#818cf8" stroke-width="1.1"/>
+    <text x="163" y="192" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#e0e7ff">I/O Processor (IOP) &amp; Storage</text>
+    <text x="163" y="212" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#cbd5e1">R3000A CPU &amp; guest IRX drivers</text>
+    <text x="163" y="231" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#cbd5e1">Read-only ISO9660 disc &amp; CD/DVD</text>
+    <text x="163" y="250" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11" fill="#c7d2fe">DualShock 2 &amp; PCSX2-compatible cards</text>
+
+    <rect x="16" y="276" width="294" height="88" rx="8" fill="#18213e" stroke="#a78bfa" stroke-width="1.1"/>
+    <text x="163" y="298" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ddd6fe">Video &amp; Audio</text>
+    <text x="163" y="319" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#cbd5e1">IPU / MPEG cutscene video decoding</text>
+    <text x="163" y="338" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#cbd5e1">SPU2 audio synthesis → SDL2 Audio</text>
+  </g>
+
+  <!-- CORE 3: VIF1 / VU1 WORKER (TOP RIGHT) -->
+  <g transform="translate(830, 80)">
+    <rect width="262" height="224" rx="12" fill="#23190a" fill-opacity="0.78" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="14" y="14" width="234" height="34" rx="8" fill="#78350f"/>
+    <text x="131" y="36" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#fde68a">Core 3 · Vector Unit (VU1)</text>
+
+    <rect x="16" y="62" width="230" height="68" rx="8" fill="#2e200d" stroke="#fbbf24" stroke-width="1.1"/>
+    <text x="131" y="85" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fef3c7">VIF1 Stream Unpacker</text>
+    <text x="131" y="106" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#e2e8f0">Parses geometry &amp; data packets</text>
+
+    <rect x="16" y="142" width="230" height="68" rx="8" fill="#2e200d" stroke="#fbbf24" stroke-width="1.1"/>
+    <text x="131" y="165" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#fef3c7">VU1 Processor</text>
+    <text x="131" y="186" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#e2e8f0">Runs VU1 programs in parallel</text>
+  </g>
+
+  <!-- CORE 4: RESERVED ROLE (BOTTOM RIGHT) -->
+  <g transform="translate(830, 326)">
+    <rect width="262" height="134" rx="12" fill="#0f172a" fill-opacity="0.7" stroke="#475569" stroke-width="1.5" stroke-dasharray="6,5"/>
+    <rect x="14" y="14" width="234" height="32" rx="8" fill="#1e293b"/>
+    <text x="131" y="34" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#94a3b8">Core 4 · Reserved</text>
+    <text x="131" y="70" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#94a3b8">Reserved for future expansion</text>
+    <text x="131" y="92" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11" fill="#64748b">Video &amp; audio currently run</text>
+    <text x="131" y="109" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11" fill="#64748b">on the Core 2 main CPU thread</text>
+  </g>
+
+  <!-- ARROWS: CORE 1 <-> CORE 2 -->
+  <line x1="338" y1="180" x2="418" y2="180" stroke="#34d399" stroke-width="2.2" marker-end="url(#arr-emerald)"/>
+  <rect x="348" y="152" width="60" height="22" rx="5" fill="#062c22" stroke="#10b981" stroke-width="0.9"/>
+  <text x="378" y="167" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#6ee7b7">Input</text>
+
+  <line x1="422" y1="268" x2="342" y2="268" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arr-cyan)"/>
+  <line x1="338" y1="300" x2="418" y2="300" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr-cyan)"/>
+  <rect x="343" y="241" width="70" height="20" rx="5" fill="#0c223d" stroke="#38bdf8" stroke-width="0.9"/>
+  <text x="378" y="255" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-size="10" font-weight="600" fill="#7dd3fc">Draw Cmds</text>
+  <rect x="350" y="308" width="56" height="20" rx="5" fill="#0c223d" stroke="#38bdf8" stroke-width="0.9"/>
+  <text x="378" y="322" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-size="10" font-weight="600" fill="#7dd3fc">Sync</text>
+
+  <!-- ARROWS: CORE 2 <-> CORE 3 -->
+  <line x1="748" y1="170" x2="826" y2="170" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <rect x="752" y="143" width="70" height="20" rx="5" fill="#2e200d" stroke="#f59e0b" stroke-width="0.9"/>
+  <text x="787" y="157" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-size="10" font-weight="600" fill="#fde68a">VU1 Jobs</text>
+
+  <line x1="830" y1="218" x2="752" y2="218" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <rect x="754" y="226" width="66" height="20" rx="5" fill="#2e200d" stroke="#f59e0b" stroke-width="0.9"/>
+  <text x="787" y="240" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-size="10" font-weight="600" fill="#fde68a">Geometry</text>
+
+  <!-- Footer -->
+  <text x="32" y="481" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#64748b">No shared mutable PS2 RAM pointers across threads — all cross-thread data is passed through bounded lock-free queues and snapshots.</text>
+</svg>
