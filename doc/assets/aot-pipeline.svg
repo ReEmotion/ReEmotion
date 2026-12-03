@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 450" width="1120" height="450" role="img" aria-label="ReEmotion Offline AOT Compilation and Runtime Overview">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090f1d"/>
+      <stop offset="100%" stop-color="#0e172a"/>
+    </linearGradient>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="450" rx="16" fill="url(#bg)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="38" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700" fill="#f8fafc">How ReEmotion Works: Offline AOT + Lightweight Runtime</text>
+  <text x="32" y="58" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#94a3b8">Heavy LLVM compilation happens offline once; the runtime stays lean and runs pre-compiled native code with interpreter fallback.</text>
+
+  <!-- ZONE 1 BACKGROUND: OFFLINE COMPILER -->
+  <rect x="28" y="76" width="1064" height="150" rx="12" fill="#131029" fill-opacity="0.72" stroke="#4c1d95" stroke-width="1.2"/>
+  <rect x="44" y="88" width="248" height="24" rx="12" fill="#2e1065" stroke="#7c3aed" stroke-width="1"/>
+  <text x="168" y="104" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#ddd6fe">STEP 1 · OFFLINE AOT (LLVM)</text>
+  <text x="306" y="104" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="12" fill="#a78bfa">Run once on your PC using reemotion-aot</text>
+
+  <!-- ZONE 2 BACKGROUND: RUNTIME -->
+  <rect x="28" y="272" width="1064" height="156" rx="12" fill="#081f1e" fill-opacity="0.72" stroke="#065f46" stroke-width="1.2"/>
+  <rect x="264" y="284" width="268" height="24" rx="12" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+  <text x="398" y="300" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#a7f3d0">STEP 2 · RUNTIME (NO LLVM)</text>
+  <text x="546" y="300" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="12" fill="#34d399">Play using reemotion-run</text>
+
+  <!-- OFFLINE BOXES -->
+  <rect x="48" y="124" width="194" height="84" rx="9" fill="#161b33" stroke="#6d28d9" stroke-width="1.3"/>
+  <text x="145" y="147" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#f1f5f9">PS2 Inputs</text>
+  <text x="145" y="167" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#cbd5e1">Game ELF / ISO Disc</text>
+  <text x="145" y="185" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#cbd5e1">IOP Modules &amp; Overlays</text>
+  <text x="145" y="201" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11" fill="#fda4af">+ Captured dynamic code</text>
+
+  <rect x="282" y="124" width="212" height="84" rx="9" fill="#19163a" stroke="#8b5cf6" stroke-width="1.3"/>
+  <text x="388" y="147" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="700" fill="#e9d5ff">1. reemotion-aot ir</text>
+  <text x="388" y="169" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#cbd5e1">Disassemble &amp; lift PS2 code</text>
+  <text x="388" y="188" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#94a3b8">into portable IR (*.ps2ir)</text>
+
+  <rect x="534" y="124" width="254" height="84" rx="9" fill="#19163a" stroke="#8b5cf6" stroke-width="1.3"/>
+  <text x="661" y="147" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="700" fill="#e9d5ff">2. reemotion-aot lower</text>
+  <text x="661" y="169" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#cbd5e1">Optimize &amp; compile with LLVM</text>
+  <text x="661" y="188" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" fill="#c4b5fd">x86_64 or aarch64 native code</text>
+
+  <rect x="828" y="124" width="244" height="84" rx="9" fill="#0f2438" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="950" y="147" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="700" fill="#bae6fd">3. reemotion-aot link</text>
+  <text x="950" y="169" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#cbd5e1">Bundle into one runnable file</text>
+  <text x="950" y="188" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="600" fill="#7dd3fc">game.host.elf</text>
+
+  <!-- RUNTIME BOXES -->
+  <rect x="48" y="318" width="212" height="94" rx="9" fill="#2b1220" stroke="#fb7185" stroke-width="1.5"/>
+  <text x="154" y="342" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#fecdd3">Dynamic Code Capture</text>
+  <text x="154" y="364" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#cbd5e1">Saves newly encountered</text>
+  <text x="154" y="382" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#cbd5e1">PS2 code beside the package</text>
+  <text x="154" y="399" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11" fill="#fda4af">Auto-included on next build</text>
+
+  <rect x="304" y="318" width="218" height="94" rx="9" fill="#1e1b2e" stroke="#fbbf24" stroke-width="1.3"/>
+  <text x="413" y="342" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#fde68a">Interpreter Fallback</text>
+  <text x="413" y="364" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#cbd5e1">Executes live PS2 RAM</text>
+  <text x="413" y="382" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#cbd5e1">Handles overlays, self-modifying</text>
+  <text x="413" y="399" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#cbd5e1">or uncompiled code</text>
+
+  <rect x="572" y="318" width="232" height="94" rx="9" fill="#0c2529" stroke="#38bdf8" stroke-width="1.3"/>
+  <text x="688" y="342" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#f1f5f9">Loader &amp; Code Verifier</text>
+  <text x="688" y="364" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#cbd5e1">Loads compiled host package</text>
+  <text x="688" y="382" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#7dd3fc">Checks live PS2 memory</text>
+  <text x="688" y="399" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11" fill="#94a3b8">matches pre-compiled code</text>
+
+  <rect x="854" y="318" width="218" height="94" rx="9" fill="#072b24" stroke="#34d399" stroke-width="1.5"/>
+  <text x="963" y="342" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#a7f3d0">Native AOT Execution</text>
+  <text x="963" y="364" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#cbd5e1">Runs native host machine code</text>
+  <text x="963" y="382" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#cbd5e1">for EE, VU0, and IOP</text>
+  <text x="963" y="399" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11" fill="#6ee7b7">Pre-compiled fast path</text>
+
+  <!-- ARROWS -->
+  <line x1="242" y1="166" x2="278" y2="166" stroke="#a78bfa" stroke-width="2" marker-end="url(#arrow-violet)"/>
+  <line x1="494" y1="166" x2="530" y2="166" stroke="#a78bfa" stroke-width="2" marker-end="url(#arrow-violet)"/>
+  <line x1="788" y1="166" x2="824" y2="166" stroke="#a78bfa" stroke-width="2" marker-end="url(#arrow-violet)"/>
+
+  <!-- Deploy connector: Link -> Loader -->
+  <path d="M 950 208 L 950 249 L 780 249 L 780 313" fill="none" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrow-cyan)"/>
+  <rect x="802" y="237" width="168" height="24" rx="12" fill="#0b1829" stroke="#38bdf8" stroke-width="1.1"/>
+  <text x="886" y="253" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="600" fill="#7dd3fc">Run game.host.elf</text>
+
+  <!-- Runtime horizontal arrows -->
+  <line x1="804" y1="365" x2="850" y2="365" stroke="#34d399" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+  <text x="827" y="356" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="700" fill="#34d399">MATCH</text>
+
+  <line x1="572" y1="365" x2="526" y2="365" stroke="#fb7185" stroke-width="2" marker-end="url(#arrow-rose)"/>
+  <text x="549" y="356" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" font-weight="700" fill="#fb7185">NEW</text>
+
+  <line x1="304" y1="365" x2="264" y2="365" stroke="#fb7185" stroke-width="2" marker-end="url(#arrow-rose)"/>
+
+  <!-- Feedback loop: Capture -> PS2 Inputs -->
+  <path d="M 145 318 L 145 213" fill="none" stroke="#fb7185" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrow-rose)"/>
+  <rect x="44" y="237" width="202" height="24" rx="12" fill="#2b1220" stroke="#fb7185" stroke-width="1.1"/>
+  <text x="145" y="253" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#fecdd3">Recompile on next AOT build</text>
+</svg>
