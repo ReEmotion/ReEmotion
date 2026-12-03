@@ -1,0 +1,31 @@
+    .vu
+    .align 4
+    .global vu1_code
+vu1_code:
+    nop                         xtop vi01
+    nop                         xitop vi02
+    nop                         lq.xyzw vf01, 0(vi01)
+    nop                         lq.xyzw vf02, 1(vi01)
+    nop                         nop
+    nop                         nop
+    nop                         nop
+    add.xyzw vf03, vf01, vf02    nop
+    nop                         nop
+    nop                         nop
+    nop                         nop
+    nop                         sq.xyzw vf03, 2(vi01)
+    nop                         isw.x vi01, 3(vi01)
+    nop                         isw.x vi02, 4(vi01)
+    nop[E]                      nop
+    /* Legal arithmetic in E's delay pair; observe VF4 after MSCNT below. */
+    add.xyzw vf04, vf01, vf02    nop
+    /* MSCNT starts at the pair following the previous E delay slot. */
+    nop                         xtop vi03
+    nop                         xitop vi04
+    nop                         isw.x vi03, 3(vi03)
+    nop                         isw.x vi04, 4(vi03)
+    nop                         sq.xyzw vf04, 5(vi03)
+    /* Keep the complete MPG payload aligned with an explicit instruction. */
+    nop                         nop
+    nop[E]                      nop
+    nop                         nop

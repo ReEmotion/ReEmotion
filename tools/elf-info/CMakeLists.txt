@@ -1,0 +1,1 @@
+reemotion_add_tool(reemotion_elf_info reemotion-elf-info reemotion_elf_info_driver)

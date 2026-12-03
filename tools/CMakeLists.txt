@@ -1,0 +1,5 @@
+add_subdirectory(elf-info)
+add_subdirectory(disasm)
+add_subdirectory(run)
+add_subdirectory(stub-prepare)
+add_subdirectory(aot)

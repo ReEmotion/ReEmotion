@@ -1,0 +1,71 @@
+GS_CASE(z_never, Never, 0x30, 0x80112233, 0x0000000a)
+GS_CASE(z_always, Always, 0x30, 0x40446688, 0x00000014)
+GS_CASE(z_gequal_equal, GequalEqual, 0x30, 0x40446688, 0x0000000a)
+GS_CASE(z_greater_equal, GreaterEqual, 0x30, 0x80112233, 0x0000000a)
+GS_CASE(z_greater, Greater, 0x30, 0x40446688, 0x0000000b)
+GS_CASE(z_gequal_less, GequalLess, 0x30, 0x80112233, 0x0000000a)
+GS_CASE(z_unsigned_b32, Unsigned, 0x30, 0x40446688, 0x80000001)
+GS_CASE(z_write_mask, Mask, 0x30, 0x40446688, 0x0000000a)
+GS_CASE(z_disabled, Disabled, 0x30, 0x40446688, 0x0000000a)
+GS_CASE(z24_canary, Always, 0x31, 0x40446688, 0xab000014)
+GS_CASE(z16, Always, 0x32, 0x40446688, 0x00000014)
+GS_CASE(z16s, Always, 0x3a, 0x40446688, 0x00000014)
+GS_CASE(alpha_keep, Keep, 0x30, 0x80112233, 0x0000000a)
+GS_CASE(alpha_fb_only, FbOnly, 0x30, 0x40446688, 0x0000000a)
+GS_CASE(alpha_zb_only, ZbOnly, 0x30, 0x80112233, 0x00000014)
+GS_CASE(alpha_rgb_only, RgbOnly, 0x30, 0x80446688, 0x0000000a)
+GS_CASE(alpha_rgb_only_ct24, Rgb24, 0x30, 0x80446688, 0x0000000a)
+GS_CASE(alpha_rgb_only_ct16, Rgb16, 0x30, 0x00002191, 0x0000000a)
+GS_CASE(frame_mask, FrameMask, 0x30, 0x40116633, 0x00000014)
+GS_CASE(alpha_z_depth_fail, ZbFail, 0x30, 0x80112233, 0x0000000a)
+GS_CASE(sprite_second_z, SpriteZ, 0x30, 0x40446688, 0x00000014)
+GS_CASE(xyzf_z24, Xyzf, 0x30, 0x40446688, 0x00000014)
+GS_CASE(stq_ad, StqAd, 0x30, 0x80ff0000, 0x00000014)
+GS_CASE(stq_packed_q, Packed, 0x30, 0x80ff0000, 0x00000014)
+GS_CASE(stq_tag_q_reset, ResetQ, 0x30, 0x80ff0000, 0x00000014)
+GS_CASE(stq_reglist, Reglist, 0x30, 0x80ff0000, 0x00000014)
+GS_CASE(stq_triangle_q, TriangleQ, 0x30, 0x00000000, 0x00000014)
+GS_CASE(stq_triangle_strip_q, StripQ, 0x30, 0x00000000, 0x00000014)
+GS_CASE(stq_triangle_fan_q, FanQ, 0x30, 0x00000000, 0x00000014)
+GS_CASE(stq_sprite_q, SpriteQ, 0x30, 0x80ff0000, 0x00000014)
+GS_CASE(uv_after_stq, Uv, 0x30, 0x80ff0000, 0x00000014)
+GS_CASE(context_one, Context, 0x30, 0x40446688, 0x00000014)
+GS_CASE(stq_context_one, ContextStq, 0x30, 0x80ff0000, 0x00000014)
+GS_CASE(triangle_z_plane, TriangleZ, 0x30, 0x40446688, 0x00000000)
+GS_CASE(triangle_strip_z, StripZ, 0x30, 0x40446688, 0x00000014)
+GS_CASE(triangle_fan_z, FanZ, 0x30, 0x40446688, 0x00000014)
+GS_CASE(z_upload_invalidate, UploadZ, 0x30, 0x800000ff, 0x0000001f)
+GS_CASE(z_color_alias, ColorAlias, 0x30, 0x40446688, 0x40abcdef)
+GS_CASE(z_format_reinterpret, FormatAlias, 0x30, 0x800000ff, 0x00300031)
+GS_CASE(z_cache_eviction, Eviction, 0x30, 0x800000ff, 0x00000065)
+#define GS_CLUT_CASE(name, psm, cpsm, csm, csa, scenario, color, z) GS_CASE(name, Clut, 0x30, color, z)
+#include "clut_cases.def"
+#undef GS_CLUT_CASE
+#define GS_PIXEL_CASE(name, psm, initial, source, test, flags, mask, scenario, color, z) GS_CASE(name, Pixel, 0x30, color, z)
+#include "pixel_cases.def"
+#undef GS_PIXEL_CASE
+#define GS_PIPELINE_CASE(name, psm, scenario, color, z) GS_CASE(name, Pipeline, 0x30, color, z)
+#include "pipeline_cases.def"
+#undef GS_PIPELINE_CASE
+#define GS_MEMORY_CASE(name, frame, texture, scenario, color, z) GS_CASE(name, Memory, 0x30, color, z)
+#include "memory_cases.def"
+#undef GS_MEMORY_CASE
+#define GS_TRANSFER_CASE(name, source, target, scenario, color, z) GS_CASE(name, Transfer, 0x30, color, z)
+#include "transfer_cases.def"
+#undef GS_TRANSFER_CASE
+#define GS_PRIMITIVE_CASE(name, scenario, color, z) GS_CASE(name, Primitive, 0x30, color, z)
+#include "primitive_cases.def"
+#undef GS_PRIMITIVE_CASE
+#define GS_MIP_CASE(name, psm, scenario, arg, color, z) GS_CASE(name, Mip, 0x30, color, z)
+#include "mip_cases.def"
+#undef GS_MIP_CASE
+#define GS_SCAN_CASE(name, scenario, arg, color, z) GS_CASE(name, Scan, 0x30, color, z)
+#include "scan_cases.def"
+#undef GS_SCAN_CASE
+#define GS_RASTER_CASE(name, frame, depth, scenario, arg, first, second) GS_CASE(name, Raster, depth, first, second)
+#include "raster_cases.def"
+#undef GS_RASTER_CASE
+#define GS_BOUNDARY_CASE(name, scenario, arg, color) GS_CASE(name, Boundary, 0x30, color, 0x00000014)
+#include "boundary_cases.def"
+#undef GS_BOUNDARY_CASE
+GS_CASE(restore_red, Red, 0x30, 0x800000ff, 0x00000014)

@@ -1,0 +1,51 @@
+IOP integration begin
+IRX loaded actual=00000001 expected=00000001 PASS
+IRX entry actual=00000000 expected=00000000 PASS
+Custom RPC bind actual=00000000 expected=00000000 PASS
+Custom RPC active actual=00000001 expected=00000001 PASS
+Custom RPC call actual=00000000 expected=00000000 PASS
+Custom RPC result actual=00000011 expected=00000011 PASS
+Custom RPC call actual=00000000 expected=00000000 PASS
+Custom RPC result actual=00000012 expected=00000012 PASS
+File open actual=00000001 expected=00000001 PASS
+File write actual=0000000a expected=0000000a PASS
+File seek actual=00000000 expected=00000000 PASS
+File read actual=0000000a expected=0000000a PASS
+File first byte actual=00000052 expected=00000052 PASS
+File last byte actual=00000021 expected=00000021 PASS
+File close actual=00000000 expected=00000000 PASS
+File traversal rejected actual=00000001 expected=00000001 PASS
+Unavailable card actual=00000001 expected=00000001 PASS
+Missing RPC bind actual=00000000 expected=00000000 PASS
+Missing RPC inactive actual=00000001 expected=00000001 PASS
+CDVD control bind actual=00000000 expected=00000000 PASS
+CDVD control active actual=00000001 expected=00000001 PASS
+CDVD no-disc call actual=00000000 expected=00000000 PASS
+CDVD no-disc result actual=00000000 expected=00000000 PASS
+RTC call actual=00000000 expected=00000000 PASS
+RTC available actual=00000001 expected=00000001 PASS
+RTC valid BCD actual=00000001 expected=00000001 PASS
+Heap init actual=00000000 expected=00000000 PASS
+Heap allocated actual=00000001 expected=00000001 PASS
+Other-data upload actual=00000001 expected=00000001 PASS
+Other-data copy actual=00000000 expected=00000000 PASS
+Other-data first actual=00000078 expected=00000078 PASS
+Other-data last actual=000000ab expected=000000ab PASS
+Other-data left guard actual=00000055 expected=00000055 PASS
+Other-data right guard actual=00000055 expected=00000055 PASS
+Heap freed actual=00000000 expected=00000000 PASS
+Power control bind actual=00000000 expected=00000000 PASS
+Power control active actual=00000001 expected=00000001 PASS
+Power control mode actual=00000000 expected=00000000 PASS
+Power control accepted actual=00000001 expected=00000001 PASS
+IOP reset accepted actual=00000001 expected=00000001 PASS
+Reset RPC bind actual=00000000 expected=00000000 PASS
+Reset RPC active actual=00000001 expected=00000001 PASS
+Reset RPC call actual=00000000 expected=00000000 PASS
+Reset RPC result actual=00000000 expected=00000000 PASS
+IOP reset accepted actual=00000001 expected=00000001 PASS
+Reset RPC bind actual=00000000 expected=00000000 PASS
+Reset RPC active actual=00000001 expected=00000001 PASS
+Reset RPC call actual=00000000 expected=00000000 PASS
+Reset RPC result actual=00000000 expected=00000000 PASS
+IOP integration PASS

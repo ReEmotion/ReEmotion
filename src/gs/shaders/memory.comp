@@ -1,0 +1,255 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "memory.glsl"
+layout(local_size_x = 64) in;
+layout(std430, set = 0, binding = 0) buffer Raw { uint raw[]; };
+layout(std430, set = 0, binding = 1) readonly buffer Upload { uint inputData[]; };
+layout(std430, set = 0, binding = 2) buffer Linear { uint linearData[]; };
+layout(std430, set = 0, binding = 3) buffer Clut { uint clut[]; };
+layout(set = 0, binding = 4) uniform usampler2D sourceImage;
+layout(push_constant) uniform Params { uvec4 p[8]; } pc;
+uint read_raw(uint p, uint base, uint width, uvec2 q) {
+  uvec3 a = gs_location(p, base, width, q);
+  return (raw[a.x] >> a.y) & gs_mask(a.z);
+}
+void write_raw(uint p, uint base, uint width, uvec2 q, uint v, uint allowed) {
+  uvec3 a = gs_location(p, base, width, q);
+  uint mask = (gs_mask(a.z) << a.y) & allowed;
+  if (a.z >= 24u || p == 0x1bu || p == 0x24u || p == 0x2cu) {
+    // These layouts give each invocation an exclusive 32-bit word. Avoid
+    // buffer atomics on bandwidth-limited tile GPUs such as Mali-G52.
+    raw[a.x] = (raw[a.x] & ~mask) | ((v << a.y) & mask);
+    return;
+  }
+  atomicAnd(raw[a.x], ~mask);
+  atomicOr(raw[a.x], (v << a.y) & mask);
+}
+void write_clut(uint at, uint v) {
+  uint shift = (at & 1u) * 16u, mask = 0xffffu << shift;
+  atomicAnd(clut[at / 2u], ~mask);
+  atomicOr(clut[at / 2u], (v & 0xffffu) << shift);
+}
+uint read_upload(uint bit) {
+  uint word = bit / 32u, shift = bit & 31u, bits = gs_bits(pc.p[0].y);
+  uint value = inputData[word] >> shift;
+  if (shift + bits > 32u) value |= inputData[word + 1u] << (32u - shift);
+  return value & gs_mask(bits);
+}
+uvec4 unpack_color(uint v) {
+  return uvec4(v & 255u, (v >> 8u) & 255u, (v >> 16u) & 255u, v >> 24u);
+}
+uint pack_color(uvec4 v) {
+  return v.r | (v.g << 8u) | (v.b << 16u) | (v.a << 24u);
+}
+uvec4 display_read(uint circuit, ivec2 clocks, out bool inside) {
+  uvec4 source = pc.p[2u + circuit * 2u], area = pc.p[3u + circuit * 2u];
+  inside = (pc.p[1].z & (1u << circuit)) != 0u &&
+           all(greaterThanEqual(clocks, ivec2(area.xy))) &&
+           all(lessThan(clocks - ivec2(area.xy), ivec2(area.zw)));
+  if (!inside) return unpack_color(pc.p[1].w & 0xffffffu);
+  uvec2 mag = circuit == 0u ? pc.p[6].xy : pc.p[6].zw;
+  uvec2 q = (uvec2(clocks) - area.xy) / mag;
+  if ((pc.p[7].z & 1u) != 0u) {
+    if ((pc.p[7].z & 2u) != 0u) q.y >>= 1u;
+    else q.y = (q.y & ~1u) | pc.p[7].w;
+  }
+  uvec2 start = uvec2(source.w & 0xffffu, source.w >> 16u);
+  uint v;
+  if (source.z == 0x12u) {
+    // RC1's PS-GPU24 is a packed RGB byte stream in a CT16-swizzled row.
+    uint byteAt = start.x * 2u + q.x * 3u;
+    uint lo = read_raw(2u, source.x, source.y, uvec2(byteAt / 2u, start.y + q.y));
+    uint hi = read_raw(2u, source.x, source.y, uvec2(byteAt / 2u + 1u, start.y + q.y));
+    v = ((lo | (hi << 16u)) >> ((byteAt & 1u) * 8u)) & 0xffffffu;
+    v |= 0x80000000u;
+  } else {
+    v = read_raw(source.z, source.x, source.y, start + q);
+    if (source.z == 1u) v |= 0x80000000u;
+    if (source.z == 2u || source.z == 10u) v = gs_rgba16(v);
+  }
+  return unpack_color(v);
+}
+uvec4 merge_at(ivec2 clocks, out uvec4 out2) {
+  bool first, second;
+  uvec4 a = display_read(0u, clocks, first);
+  uvec4 b = display_read(1u, clocks, second);
+  out2 = b;
+  uvec4 background = unpack_color(pc.p[1].w & 0xffffffu);
+  uvec4 destination = (pc.p[1].z & 128u) != 0u ? background : b;
+  uint weight = !first ? 0u : (pc.p[1].z & 32u) != 0u
+                                      ? (pc.p[1].z >> 8u) & 255u : min(a.a * 2u, 255u);
+  return uvec4((a.rgb * weight + destination.rgb * (255u - weight) + 127u) / 255u,
+               (pc.p[1].z & 64u) != 0u ? b.a : a.a);
+}
+void merge_display(uint id) {
+  id += pc.p[0].z;
+  if (id >= pc.p[1].x * pc.p[1].y) return;
+  uvec2 position = uvec2(id % pc.p[1].x, id / pc.p[1].x);
+  uvec4 out2;
+  uvec4 color;
+  if ((pc.p[7].z & 16u) != 0u && (position.y & 1u) != pc.p[7].w && pc.p[1].y > 1u) {
+    // Spatial reconstruction uses only the current field. Average complete
+    // merged scanlines so circuit offsets/backgrounds cannot sample old rows.
+    uint first = position.y > 0u ? position.y - 1u : 1u;
+    uint last = position.y + 1u < pc.p[1].y ? position.y + 1u : first;
+    uvec4 a = merge_at(ivec2(uvec2(position.x, first) * pc.p[7].xy + pc.p[7].xy / 2u), out2);
+    uvec4 b = merge_at(ivec2(uvec2(position.x, last) * pc.p[7].xy + pc.p[7].xy / 2u), out2);
+    color = (a + b + 1u) / 2u;
+  } else {
+    color = merge_at(ivec2(position * pc.p[7].xy + pc.p[7].xy / 2u), out2);
+  }
+  linearData[id] = pack_color(color) | 0xff000000u;
+}
+void snapshot_feedback(uint id) {
+  id += pc.p[0].z;
+  uint record = pc.p[0].y;
+  uvec4 sampling = uvec4(inputData[record], inputData[record + 1u],
+                       inputData[record + 2u], inputData[record + 3u]);
+  uvec2 extent = uvec2(inputData[record + 4u], inputData[record + 5u]);
+  if (id >= extent.x * extent.y) return;
+  uvec2 q = uvec2(id % extent.x, id / extent.x);
+  ivec2 clocks = ivec2(sampling.xy) + ivec2(q * sampling.zw);
+  if ((pc.p[7].z & 1u) != 0u) clocks.y = clocks.y * 2 + int(pc.p[7].w);
+  uvec4 out2;
+  uvec4 color = merge_at(clocks, out2);
+  clut[id] = pack_color((pc.p[7].z & 8u) != 0u ? out2 : color);
+}
+int floor_div(int a, int b) {
+  return a >= 0 ? a / b : -((-a + b - 1) / b);
+}
+uint feedback_color(uint value) {
+  uvec4 v = unpack_color(value);
+  int y = 16 * 255000 + 219 * (299 * int(v.r) + 587 * int(v.g) + 114 * int(v.b));
+  // Manual/selected reference coefficients and component names are retained,
+  // including the specified -0.311 green coefficient and Cb/Cr ordering.
+  int cr = 128 + floor_div(224 * (-169 * int(v.r) - 311 * int(v.g) + 500 * int(v.b)) + 127500, 255000);
+  int cb = 128 + floor_div(224 * (500 * int(v.r) - 419 * int(v.g) - 81 * int(v.b)) + 127500, 255000);
+  uint yy = uint(clamp((y + 127500) / 255000, 0, 255));
+  uint aa = pc.p[5].x == 0u ? v.a : pc.p[5].x == 1u ? yy : pc.p[5].x == 2u
+                             ? uint(clamp((y + 255000) / 510000, 0, 255)) : 0u;
+  if (pc.p[5].y == 1u) v.rgb = uvec3(yy);
+  if (pc.p[5].y == 2u) v.rgb = uvec3(yy, uint(clamp(cb, 0, 255)), uint(clamp(cr, 0, 255)));
+  if (pc.p[5].y == 3u) v.rgb = uvec3(v.a);
+  v.a = aa;
+  return pack_color(v);
+}
+void write_feedback(uint id) {
+  bool serial = pc.p[5].z != 0u;
+  if (id >= (serial ? 1u : pc.p[7].y)) return;
+  uint first = pc.p[7].x + (serial ? 0u : id);
+  uint end = serial ? first + pc.p[7].y : first + 1u;
+  for (uint at = first; at < end; ++at) {
+    uvec2 q = uvec2(at % pc.p[1].z, at / pc.p[1].z);
+    uint value = clut[at];
+    if (pc.p[5].w != 0u) q.y = q.y * 2u + pc.p[6].x;
+    write_raw(0u, pc.p[0].z, pc.p[0].w, pc.p[1].xy + q, feedback_color(value), 0xffffffffu);
+    if (serial) memoryBarrierBuffer();
+  }
+}
+void main() {
+  uint id = gl_GlobalInvocationID.x, op = pc.p[0].x, p = pc.p[0].y;
+  // Memory views share an invocation offset so host dispatches can respect
+  // the Vulkan 1.1 minimum limit of 65535 workgroups in X.
+  if (op < 7u) id += pc.p[7].w;
+  if (op == 7u) { merge_display(id); return; }
+  if (op == 8u) { write_feedback(id); return; }
+  if (op == 9u) { snapshot_feedback(id); return; }
+  uint base = pc.p[0].z, width = pc.p[0].w;
+  uint count = pc.p[1].z * pc.p[1].w;
+  if (op == 0u && pc.p[2].w != 0u) {
+    if (id != 0u) return;
+    for (uint at = pc.p[2].y; at < pc.p[2].z; ++at) {
+      uint pixel = pc.p[3].x + at;
+      uvec2 q = pc.p[1].xy + uvec2(pixel % pc.p[1].z, pixel / pc.p[1].z);
+      write_raw(p, base, width, q, read_upload(pc.p[2].x * 8u + at * gs_bits(p)), 0xffffffffu);
+    }
+    return;
+  }
+  if (op == 5u) {
+    bool serial = (pc.p[2].w & 4u) != 0u;
+    if (id >= (serial ? 1u : pc.p[3].w)) return;
+    uint first = serial ? pc.p[3].z : pc.p[3].z + id;
+    uint end = serial ? first + pc.p[3].w : first + 1u;
+    for (uint at = first; at < end; ++at) {
+      uvec2 q = uvec2(at % pc.p[1].z, at / pc.p[1].z);
+      if ((pc.p[2].w & 1u) != 0u) q.x = pc.p[1].z - 1u - q.x;
+      if ((pc.p[2].w & 2u) != 0u) q.y = pc.p[1].w - 1u - q.y;
+      uvec2 src = pc.p[1].xy + q, dst = pc.p[3].xy + q;
+      src.x &= 2047u; dst.x &= 2047u;
+      uint value = read_raw(p, base, width, src);
+      write_raw(pc.p[2].x, pc.p[2].y, pc.p[2].z, dst, value, 0xffffffffu);
+      if (serial) memoryBarrierBuffer();
+    }
+    return;
+  }
+  if (op == 6u) {
+    if (id >= (pc.p[2].z + 3u) / 4u) return;
+    uint packed = 0u, bits = gs_bits(p);
+    for (uint n = 0u; n < 4u; ++n) {
+      uint byteAt = pc.p[2].x + id * 4u + n;
+      if (id * 4u + n >= pc.p[2].z || byteAt >= pc.p[2].y) break;
+      uint bitAt = byteAt * 8u, pixel = bitAt / bits, shift = bitAt % bits;
+      uint value = read_raw(p, base, width, pc.p[1].xy + uvec2(pixel % pc.p[1].z, pixel / pc.p[1].z)) >> shift;
+      if (bits == 4u && pixel + 1u < count)
+        value |= read_raw(p, base, width, pc.p[1].xy + uvec2((pixel + 1u) % pc.p[1].z, (pixel + 1u) / pc.p[1].z)) << 4u;
+      packed |= (value & 255u) << (n * 8u);
+    }
+    linearData[id] = packed;
+    return;
+  }
+  if (op == 4u) {
+    // Fixed PCSX2 compatibility model: split 32-bit CLUT halfword banks;
+    // 16-bit nonzero-CSA windows may extend past the manual's first 1 KiB.
+    count = pc.p[1].z;
+    if (id >= count) return;
+    uint cpsm = pc.p[2].y, csa = pc.p[2].x;
+    bool eight = pc.p[2].z != 0u;
+    if (eight && cpsm == 0u && id < (csa & 15u) * 16u) return;
+    uvec2 q;
+    if (pc.p[1].w == 0u)
+      q = eight ? uvec2((id & 7u) | ((id & 16u) >> 1u),
+                       ((id & 8u) >> 3u) | ((id & 224u) >> 4u))
+                : uvec2(id & 7u, id >> 3u);
+    else q = pc.p[1].xy + uvec2(id, 0u);
+    uint v = read_raw(cpsm, base, width, q);
+    uint at = cpsm == 0u ? (eight ? id : (csa & 15u) * 16u + id) : csa * 16u + id;
+    write_clut(at, v);
+    if (cpsm == 0u) write_clut(at + 256u, v >> 16u);
+    return;
+  }
+  if (op == 2u) {
+    if (pc.p[2].w == 32u) {
+      if (id < count) linearData[id] = read_raw(p, base, width,
+          pc.p[1].xy + uvec2(id % pc.p[1].z, id / pc.p[1].z));
+      return;
+    }
+    if (id >= (count + 3u) / 4u) return;
+    uint packed = 0u;
+    for (uint n = 0u; n < 4u; ++n) {
+      uint at = id * 4u + n;
+      if (at < count) packed |= read_raw(p, base, width,
+          pc.p[1].xy + uvec2(at % pc.p[1].z, at / pc.p[1].z)) << (n * 8u);
+    }
+    linearData[id] = packed;
+    return;
+  }
+  if (id >= (op == 0u ? pc.p[3].y : count)) return;
+  uint pixel = op == 0u ? pc.p[3].x + id : id;
+  uvec2 q = pc.p[1].xy + uvec2(pixel % pc.p[1].z, pixel / pc.p[1].z);
+  if (op == 0u) {
+    uint v = read_upload(pc.p[2].x * 8u + id * gs_bits(p));
+    write_raw(p, base, width, q, v, 0xffffffffu);
+  } else if (op == 1u) {
+    uint v = read_raw(p, base, width, q);
+    if (gs_bits(p) == 16u && pc.p[2].z != 0u) v = gs_rgba16(v);
+    linearData[id] = v;
+  } else if (op == 3u) {
+    uvec4 color = texelFetch(sourceImage, ivec2(q), 0);
+    uint v = pc.p[2].z == 0u ? color.r : color.r | (color.g << 8u) |
+             (color.b << 16u) | (color.a << 24u);
+    if (gs_bits(p) == 16u && pc.p[2].z != 0u)
+      v = ((v >> 3u) & 31u) | ((v >> 6u) & 0x3e0u) |
+          ((v >> 9u) & 0x7c00u) | ((v >> 16u) & 0x8000u);
+    write_raw(p, base, width, q, v, pc.p[2].w);
+  }
+}

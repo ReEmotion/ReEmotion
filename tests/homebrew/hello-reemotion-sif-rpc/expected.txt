@@ -1,0 +1,21 @@
+SIF RPC begin
+SIF CMD peer actual=00001000 expected=00001000 PASS
+SIF RPC sreg actual=00000001 expected=00000001 PASS
+SIF RPC sysreg actual=00000001 expected=00000001 PASS
+SIF bind actual=00000000 expected=00000000 PASS
+SIF server actual=00002000 expected=00002000 PASS
+SIF buffer actual=00003000 expected=00003000 PASS
+SIF call actual=00000000 expected=00000000 PASS
+SIF result0 actual=76543210 expected=76543210 PASS
+SIF result1 actual=deadbeef expected=deadbeef PASS
+SIF result2 actual=80000001 expected=80000001 PASS
+SIF result3 actual=ffffffff expected=ffffffff PASS
+SIF packet released actual=00000001 expected=00000001 PASS
+SIF call actual=00000000 expected=00000000 PASS
+SIF result0 actual=76543211 expected=76543211 PASS
+SIF result1 actual=deadbeef expected=deadbeef PASS
+SIF result2 actual=80000001 expected=80000001 PASS
+SIF result3 actual=ffffffff expected=ffffffff PASS
+SIF packet released actual=00000001 expected=00000001 PASS
+SIF interrupt disabled actual=00000000 expected=00000000 PASS
+SIF RPC PASS

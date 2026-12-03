@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.20)
+project(HelloReEmotionTlb LANGUAGES CXX ASM)
+if(NOT PS2 OR NOT CMAKE_SYSTEM_PROCESSOR STREQUAL "mips")
+    message(FATAL_ERROR "Use $PS2DEV/share/ps2dev.cmake for this standalone fixture")
+endif()
+add_executable(hello_reemotion_tlb main.cpp ../hello-reemotion-serial/startup.S initialize.S)
+set_target_properties(hello_reemotion_tlb PROPERTIES OUTPUT_NAME "hello-reemotion-tlb" SUFFIX ".elf" CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON)
+target_compile_options(hello_reemotion_tlb PRIVATE -G0 -fno-pic -mno-abicalls
+    "$<$<COMPILE_LANGUAGE:CXX>:-Wall;-Wextra;-ffreestanding;-fno-exceptions;-fno-rtti;-fno-unwind-tables;-fno-asynchronous-unwind-tables>")
+target_link_options(hello_reemotion_tlb PRIVATE -nostdlib -G0 -fno-pic -mno-abicalls)

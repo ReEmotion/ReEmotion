@@ -1,0 +1,495 @@
+    .vu
+    .align 4
+    .global control_start
+    .global control_end
+control_start:
+    nop                                  iaddiu vi02, vi00, 0
+    nop                                  iaddiu vi03, vi00, 0
+    nop                                  iaddi vi01, vi00, 0
+    nop                                  iaddi vi04, vi00, 0
+    nop                                  nop
+    nop                                  b taken_0
+    nop                                  iaddiu vi03, vi03, 1
+    nop                                  iaddiu vi02, vi00, 100
+    nop                                  b join_0
+    nop                                  nop
+taken_0:
+    nop                                  iaddiu vi02, vi00, 7
+join_0:
+    nop                                  nop
+    nop                                  mfir.xyzw vf01, vi02
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf01, 16(vi00)
+    nop                                  mfir.xyzw vf02, vi03
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf02, 17(vi00)
+    nop                                  iaddiu vi02, vi00, 0
+    nop                                  iaddiu vi03, vi00, 0
+    nop                                  iaddi vi01, vi00, 1
+    nop                                  iaddi vi04, vi00, 1
+    nop                                  nop
+    nop                                  ibeq vi01, vi04, taken_1
+    nop                                  iaddiu vi03, vi03, 1
+    nop                                  iaddiu vi02, vi00, 100
+    nop                                  b join_1
+    nop                                  nop
+taken_1:
+    nop                                  iaddiu vi02, vi00, 7
+join_1:
+    nop                                  nop
+    nop                                  mfir.xyzw vf01, vi02
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf01, 18(vi00)
+    nop                                  mfir.xyzw vf02, vi03
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf02, 19(vi00)
+    nop                                  iaddiu vi02, vi00, 0
+    nop                                  iaddiu vi03, vi00, 0
+    nop                                  iaddi vi01, vi00, 1
+    nop                                  iaddi vi04, vi00, 2
+    nop                                  nop
+    nop                                  ibeq vi01, vi04, taken_2
+    nop                                  iaddiu vi03, vi03, 1
+    nop                                  iaddiu vi02, vi00, 100
+    nop                                  b join_2
+    nop                                  nop
+taken_2:
+    nop                                  iaddiu vi02, vi00, 7
+join_2:
+    nop                                  nop
+    nop                                  mfir.xyzw vf01, vi02
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf01, 20(vi00)
+    nop                                  mfir.xyzw vf02, vi03
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf02, 21(vi00)
+    nop                                  iaddiu vi02, vi00, 0
+    nop                                  iaddiu vi03, vi00, 0
+    nop                                  iaddi vi01, vi00, 1
+    nop                                  iaddi vi04, vi00, 2
+    nop                                  nop
+    nop                                  ibne vi01, vi04, taken_3
+    nop                                  iaddiu vi03, vi03, 1
+    nop                                  iaddiu vi02, vi00, 100
+    nop                                  b join_3
+    nop                                  nop
+taken_3:
+    nop                                  iaddiu vi02, vi00, 7
+join_3:
+    nop                                  nop
+    nop                                  mfir.xyzw vf01, vi02
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf01, 22(vi00)
+    nop                                  mfir.xyzw vf02, vi03
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf02, 23(vi00)
+    nop                                  iaddiu vi02, vi00, 0
+    nop                                  iaddiu vi03, vi00, 0
+    nop                                  iaddi vi01, vi00, 1
+    nop                                  iaddi vi04, vi00, 1
+    nop                                  nop
+    nop                                  ibne vi01, vi04, taken_4
+    nop                                  iaddiu vi03, vi03, 1
+    nop                                  iaddiu vi02, vi00, 100
+    nop                                  b join_4
+    nop                                  nop
+taken_4:
+    nop                                  iaddiu vi02, vi00, 7
+join_4:
+    nop                                  nop
+    nop                                  mfir.xyzw vf01, vi02
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf01, 24(vi00)
+    nop                                  mfir.xyzw vf02, vi03
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf02, 25(vi00)
+    nop                                  iaddiu vi02, vi00, 0
+    nop                                  iaddiu vi03, vi00, 0
+    nop                                  iaddi vi01, vi00, -1
+    nop                                  iaddi vi04, vi00, 0
+    nop                                  nop
+    nop                                  ibltz vi01, taken_5
+    nop                                  iaddiu vi03, vi03, 1
+    nop                                  iaddiu vi02, vi00, 100
+    nop                                  b join_5
+    nop                                  nop
+taken_5:
+    nop                                  iaddiu vi02, vi00, 7
+join_5:
+    nop                                  nop
+    nop                                  mfir.xyzw vf01, vi02
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf01, 26(vi00)
+    nop                                  mfir.xyzw vf02, vi03
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf02, 27(vi00)
+    nop                                  iaddiu vi02, vi00, 0
+    nop                                  iaddiu vi03, vi00, 0
+    nop                                  iaddi vi01, vi00, 1
+    nop                                  iaddi vi04, vi00, 0
+    nop                                  nop
+    nop                                  ibltz vi01, taken_6
+    nop                                  iaddiu vi03, vi03, 1
+    nop                                  iaddiu vi02, vi00, 100
+    nop                                  b join_6
+    nop                                  nop
+taken_6:
+    nop                                  iaddiu vi02, vi00, 7
+join_6:
+    nop                                  nop
+    nop                                  mfir.xyzw vf01, vi02
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf01, 28(vi00)
+    nop                                  mfir.xyzw vf02, vi03
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf02, 29(vi00)
+    nop                                  iaddiu vi02, vi00, 0
+    nop                                  iaddiu vi03, vi00, 0
+    nop                                  iaddi vi01, vi00, 1
+    nop                                  iaddi vi04, vi00, 0
+    nop                                  nop
+    nop                                  ibgtz vi01, taken_7
+    nop                                  iaddiu vi03, vi03, 1
+    nop                                  iaddiu vi02, vi00, 100
+    nop                                  b join_7
+    nop                                  nop
+taken_7:
+    nop                                  iaddiu vi02, vi00, 7
+join_7:
+    nop                                  nop
+    nop                                  mfir.xyzw vf01, vi02
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf01, 30(vi00)
+    nop                                  mfir.xyzw vf02, vi03
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf02, 31(vi00)
+    nop                                  iaddiu vi02, vi00, 0
+    nop                                  iaddiu vi03, vi00, 0
+    nop                                  iaddi vi01, vi00, 0
+    nop                                  iaddi vi04, vi00, 0
+    nop                                  nop
+    nop                                  ibgtz vi01, taken_8
+    nop                                  iaddiu vi03, vi03, 1
+    nop                                  iaddiu vi02, vi00, 100
+    nop                                  b join_8
+    nop                                  nop
+taken_8:
+    nop                                  iaddiu vi02, vi00, 7
+join_8:
+    nop                                  nop
+    nop                                  mfir.xyzw vf01, vi02
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf01, 32(vi00)
+    nop                                  mfir.xyzw vf02, vi03
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf02, 33(vi00)
+    nop                                  iaddiu vi02, vi00, 0
+    nop                                  iaddiu vi03, vi00, 0
+    nop                                  iaddi vi01, vi00, 0
+    nop                                  iaddi vi04, vi00, 0
+    nop                                  nop
+    nop                                  iblez vi01, taken_9
+    nop                                  iaddiu vi03, vi03, 1
+    nop                                  iaddiu vi02, vi00, 100
+    nop                                  b join_9
+    nop                                  nop
+taken_9:
+    nop                                  iaddiu vi02, vi00, 7
+join_9:
+    nop                                  nop
+    nop                                  mfir.xyzw vf01, vi02
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf01, 34(vi00)
+    nop                                  mfir.xyzw vf02, vi03
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf02, 35(vi00)
+    nop                                  iaddiu vi02, vi00, 0
+    nop                                  iaddiu vi03, vi00, 0
+    nop                                  iaddi vi01, vi00, 1
+    nop                                  iaddi vi04, vi00, 0
+    nop                                  nop
+    nop                                  iblez vi01, taken_10
+    nop                                  iaddiu vi03, vi03, 1
+    nop                                  iaddiu vi02, vi00, 100
+    nop                                  b join_10
+    nop                                  nop
+taken_10:
+    nop                                  iaddiu vi02, vi00, 7
+join_10:
+    nop                                  nop
+    nop                                  mfir.xyzw vf01, vi02
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf01, 36(vi00)
+    nop                                  mfir.xyzw vf02, vi03
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf02, 37(vi00)
+    nop                                  iaddiu vi02, vi00, 0
+    nop                                  iaddiu vi03, vi00, 0
+    nop                                  iaddi vi01, vi00, 0
+    nop                                  iaddi vi04, vi00, 0
+    nop                                  nop
+    nop                                  ibgez vi01, taken_11
+    nop                                  iaddiu vi03, vi03, 1
+    nop                                  iaddiu vi02, vi00, 100
+    nop                                  b join_11
+    nop                                  nop
+taken_11:
+    nop                                  iaddiu vi02, vi00, 7
+join_11:
+    nop                                  nop
+    nop                                  mfir.xyzw vf01, vi02
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf01, 38(vi00)
+    nop                                  mfir.xyzw vf02, vi03
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf02, 39(vi00)
+    nop                                  iaddiu vi02, vi00, 0
+    nop                                  iaddiu vi03, vi00, 0
+    nop                                  iaddi vi01, vi00, -1
+    nop                                  iaddi vi04, vi00, 0
+    nop                                  nop
+    nop                                  ibgez vi01, taken_12
+    nop                                  iaddiu vi03, vi03, 1
+    nop                                  iaddiu vi02, vi00, 100
+    nop                                  b join_12
+    nop                                  nop
+taken_12:
+    nop                                  iaddiu vi02, vi00, 7
+join_12:
+    nop                                  nop
+    nop                                  mfir.xyzw vf01, vi02
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf01, 40(vi00)
+    nop                                  mfir.xyzw vf02, vi03
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf02, 41(vi00)
+    nop                                  iaddiu vi02, vi00, 0
+    nop                                  iaddiu vi03, vi00, 0
+    nop                                  iaddiu vi01, vi00, 3
+    nop                                  nop
+loop:
+    nop                                  iaddiu vi02, vi02, 1
+    nop                                  iaddi vi01, vi01, -1
+    nop                                  nop
+    nop                                  ibgtz vi01, loop
+    nop                                  iaddiu vi03, vi03, 1
+    nop                                  nop
+    nop                                  mfir.xyzw vf01, vi02
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf01, 42(vi00)
+    nop                                  mfir.xyzw vf02, vi03
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf02, 43(vi00)
+    nop                                  iaddiu vi02, vi00, 0
+    nop                                  iaddiu vi03, vi00, 0
+    nop                                  bal vi05, bal_routine
+    nop                                  iaddiu vi03, vi03, 1
+    nop                                  iaddiu vi02, vi00, 7
+    nop                                  nop
+    nop                                  mfir.xyzw vf01, vi02
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf01, 44(vi00)
+    nop                                  mfir.xyzw vf02, vi03
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf02, 45(vi00)
+    nop                                  iaddiu vi02, vi00, 0
+    nop                                  iaddiu vi03, vi00, 0
+    nop                                  bal vi05, jr_routine
+    nop                                  iaddiu vi03, vi03, 1
+    nop                                  iaddiu vi02, vi00, 7
+    nop                                  nop
+    nop                                  mfir.xyzw vf01, vi02
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf01, 46(vi00)
+    nop                                  mfir.xyzw vf02, vi03
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf02, 47(vi00)
+    nop                                  iaddiu vi02, vi00, 0
+    nop                                  iaddiu vi03, vi00, 0
+    nop                                  bal vi05, get_jalr
+    nop                                  iaddiu vi03, vi03, 1
+jalr_stub:
+    nop                                  b jalr_routine
+    nop                                  nop
+get_jalr:
+    nop                                  jalr vi05, vi05
+    nop                                  iaddiu vi03, vi03, 1
+    nop                                  iaddiu vi02, vi00, 7
+    nop                                  b jalr_join
+    nop                                  nop
+jalr_routine:
+    nop                                  jr vi05
+    nop                                  iaddiu vi03, vi03, 1
+jalr_join:
+    nop                                  nop
+    nop                                  mfir.xyzw vf01, vi02
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf01, 48(vi00)
+    nop                                  mfir.xyzw vf02, vi03
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf02, 49(vi00)
+    nop                                  b history_checks
+    nop                                  nop
+bal_routine:
+    nop                                  jr vi05
+    nop                                  iaddiu vi03, vi03, 1
+jr_routine:
+    nop                                  jr vi05
+    nop                                  iaddiu vi05, vi00, 0
+history_checks:
+    ; vi_adjacent_old -- expected values are independently specified in cases.hpp.
+    nop                                  iaddiu vi02, vi00, 0
+    nop                                  iaddiu vi03, vi00, 0
+    nop                                  iaddi vi01, vi00, 1
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  iaddi vi01, vi00, 0
+    nop                                  ibgtz vi01, history_taken_17
+    nop                                  iaddiu vi03, vi03, 1
+    nop                                  iaddiu vi02, vi00, 100
+    nop                                  b history_join_17
+    nop                                  nop
+history_taken_17:
+    nop                                  iaddiu vi02, vi00, 7
+history_join_17:
+    nop                                  nop
+    nop                                  mfir.xyzw vf01, vi02
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf01, 50(vi00)
+    nop                                  mfir.xyzw vf02, vi03
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf02, 51(vi00)
+    ; vi_four_step_window -- expected values are independently specified in cases.hpp.
+    nop                                  iaddiu vi02, vi00, 0
+    nop                                  iaddiu vi03, vi00, 0
+    nop                                  iaddi vi04, vi00, 1
+    nop                                  iaddi vi01, vi00, 0
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  iaddiu vi01, vi01, 1
+    nop                                  iaddiu vi01, vi01, 1
+    nop                                  iaddiu vi01, vi01, 1
+    nop                                  iaddiu vi01, vi01, 1
+    nop                                  iaddiu vi01, vi01, 1
+    nop                                  ibeq vi01, vi04, history_taken_18
+    nop                                  iaddiu vi03, vi03, 1
+    nop                                  iaddiu vi02, vi00, 100
+    nop                                  b history_join_18
+    nop                                  nop
+history_taken_18:
+    nop                                  iaddiu vi02, vi00, 7
+history_join_18:
+    nop                                  nop
+    nop                                  mfir.xyzw vf01, vi02
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf01, 52(vi00)
+    nop                                  mfir.xyzw vf02, vi03
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf02, 53(vi00)
+    ; vi_source_wait -- expected values are independently specified in cases.hpp.
+    nop                                  iaddiu vi02, vi00, 0
+    nop                                  iaddiu vi03, vi00, 0
+    nop                                  iaddi vi01, vi00, 1
+    nop                                  nop
+    nop                                  lq.xyzw vf01, 0(vi00)
+    nop                                  iaddi vi01, vi00, 0
+    add.x vf03, vf01, vf00               ibgtz vi01, history_taken_19
+    nop                                  iaddiu vi03, vi03, 1
+    nop                                  iaddiu vi02, vi00, 100
+    nop                                  b history_join_19
+    nop                                  nop
+history_taken_19:
+    nop                                  iaddiu vi02, vi00, 7
+history_join_19:
+    nop                                  nop
+    nop                                  mfir.xyzw vf01, vi02
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf01, 54(vi00)
+    nop                                  mfir.xyzw vf02, vi03
+    nop                                  nop
+    nop                                  nop
+    nop                                  nop
+    nop                                  sq.xyzw vf02, 55(vi00)
+    nop[E]                               nop
+    nop                                  nop
+control_end:

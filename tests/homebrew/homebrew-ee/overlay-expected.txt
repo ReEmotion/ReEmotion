@@ -1,0 +1,6 @@
+Overlay.v1 actual=00000015 expected=00000015 PASS
+Overlay.v2 actual=0000002a expected=0000002a PASS
+Overlay.fallback actual=0000003f expected=0000003f PASS
+Overlay.relocated actual=0000003f expected=0000003f PASS
+Overlay.restore actual=00000015 expected=00000015 PASS
+EE overlay suite PASS

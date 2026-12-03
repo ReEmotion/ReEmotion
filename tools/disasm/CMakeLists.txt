@@ -1,0 +1,1 @@
+reemotion_add_tool(reemotion_disasm reemotion-disasm reemotion_disasm_driver)

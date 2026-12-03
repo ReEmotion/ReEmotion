@@ -1,0 +1,4 @@
+reemotion_add_library(reemotion_stub_template stub_template.cpp)
+target_include_directories(reemotion_stub_template SYSTEM PRIVATE ${LLVM_INCLUDE_DIRS})
+target_compile_options(reemotion_stub_template PRIVATE ${REEMOTION_LLVM_DEFINITIONS})
+target_link_libraries(reemotion_stub_template PRIVATE ${REEMOTION_LLVM_LIBRARIES})

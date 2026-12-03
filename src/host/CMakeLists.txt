@@ -1,0 +1,5 @@
+reemotion_add_library(reemotion_host_application application.cpp keyboard_pad.cpp)
+target_link_libraries(reemotion_host_application PRIVATE SDL2::SDL2-static Threads::Threads reemotion_logging reemotion_coroutine reemotion_crash)
+
+target_link_libraries(reemotion_host_application PRIVATE reemotion_gs_vulkan)
+target_link_libraries(reemotion_host_application PUBLIC reemotion_execution_control)

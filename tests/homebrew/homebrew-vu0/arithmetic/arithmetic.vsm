@@ -1,0 +1,480 @@
+    .vu
+    .align 4
+    .global arithmetic_start
+    .global arithmetic_end
+arithmetic_start:
+    nop                                 lq.xyzw vf01, 0(vi00)
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 lq.xyzw vf02, 1(vi00)
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 lq.xyzw vf04, 2(vi00)
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    add.xyzw vf03, vf01, vf02           nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 16(vi00)
+    sub.xyzw vf03, vf01, vf02           nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 17(vi00)
+    mul.xyzw vf03, vf01, vf02           nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 18(vi00)
+    addx.xyzw vf03, vf01, vf02          nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 19(vi00)
+    addy.xyzw vf03, vf01, vf02          nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 20(vi00)
+    addz.xyzw vf03, vf01, vf02          nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 21(vi00)
+    addw.xyzw vf03, vf01, vf02          nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 22(vi00)
+    subx.xyzw vf03, vf01, vf02          nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 23(vi00)
+    suby.xyzw vf03, vf01, vf02          nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 24(vi00)
+    subz.xyzw vf03, vf01, vf02          nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 25(vi00)
+    subw.xyzw vf03, vf01, vf02          nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 26(vi00)
+    mulx.xyzw vf03, vf01, vf02          nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 27(vi00)
+    muly.xyzw vf03, vf01, vf02          nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 28(vi00)
+    mulz.xyzw vf03, vf01, vf02          nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 29(vi00)
+    mulw.xyzw vf03, vf01, vf02          nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 30(vi00)
+    add.xy vf01, vf01, vf02             nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 move.xyzw vf03, vf01
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 31(vi00)
+    nop                                 lq.xyzw vf01, 0(vi00)
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 move.xyzw vf03, vf04
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 move.xy vf03, vf01
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 32(vi00)
+    nop                                 mr32.xyzw vf03, vf01
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 33(vi00)
+    nop                                 mr32.xyzw vf03, vf03
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 34(vi00)
+    mula.xyzw ACC, vf01, vf02           nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    madd.xyzw vf03, vf01, vf02          nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 35(vi00)
+    madda.xyzw ACC, vf01, vf02          nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    madd.xyzw vf03, vf01, vf02          nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 36(vi00)
+    mula.xy ACC, vf01, vf02             nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    madd.xyzw vf03, vf01, vf02          nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 37(vi00)
+    nop                                 iaddiu vi01, vi00, 0x7fff
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 iadd vi02, vi01, vi01
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 mfir.xyzw vf03, vi02
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 38(vi00)
+    nop                                 iaddi vi02, vi02, 1
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 mfir.xyzw vf03, vi02
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 39(vi00)
+    nop                                 iaddi vi03, vi02, 1
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 mfir.xyzw vf03, vi03
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 40(vi00)
+    nop                                 isub vi04, vi00, vi01
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 mfir.xyzw vf03, vi04
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 41(vi00)
+    nop                                 iand vi05, vi02, vi01
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 mfir.xyzw vf03, vi05
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 42(vi00)
+    nop                                 ior vi06, vi04, vi01
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 mfir.xyzw vf03, vi06
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 43(vi00)
+    nop                                 iaddi vi07, vi00, -16
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 mfir.xyzw vf03, vi07
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 44(vi00)
+    nop                                 iaddiu vi08, vi07, 16
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 mfir.xyzw vf03, vi08
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 45(vi00)
+    nop                                 mtir vi09, vf04y
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 mfir.xyzw vf03, vi09
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 46(vi00)
+    nop                                 mtir vi00, vf04w
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 mfir.xyzw vf03, vi00
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 47(vi00)
+    add.xyzw vf00, vf01, vf02           nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 move.xyzw vf03, vf00
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 48(vi00)
+    nop                                 iaddiu vi10, vi00, 1
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 lq.xyzw vf03, -1(vi10)
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 49(vi00)
+    nop                                 iaddiu vi11, vi00, 255
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 lq.xyzw vf03, 1(vi11)
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xz vf03, 50(vi00)
+    nop                                 iaddiu vi12, vi00, 251
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf01, -1(vi12)
+    nop                                 lq.xyzw vf03, 250(vi00)
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 51(vi00)
+    # Both halves must capture inputs before either half writes back.
+    add.xyzw vf03, vf01, vf02           move.xyzw vf05, vf01
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 52(vi00)
+    nop                                 sq.xyzw vf05, 53(vi00)
+    sub.xyzw vf03, vf01, vf02           sq.xyzw vf03, 54(vi00)
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    add.xyzw vf03, vf01, vf02           move.xyzw vf01, vf02
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 55(vi00)
+    nop                                 lq.xyzw vf01, 0(vi00)
+    nop                                 lq.xyzw vf03, 0(vi00)
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    # Upper wins the whole VF destination, even for disjoint lane masks.
+    add.xy vf03, vf01, vf02             move.zw vf03, vf02
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 56(vi00)
+    add.xyzw vf03, vf01, vf02           mtir vi09, vf04y
+    nop                                 nop
+    nop                                 nop
+    nop                                 nop
+    nop                                 sq.xyzw vf03, 57(vi00)
+    # Source hazards are resolved automatically; ACC chains need no NOPs.
+    nop                                 lq.xyzw vf01, 0(vi00)
+    nop                                 lq.xyzw vf02, 1(vi00)
+    add.xyzw vf03, vf01, vf02           nop
+    add.xyzw vf03, vf03, vf01           nop
+    nop                                 sq.xyzw vf03, 58(vi00)
+    mula.xyzw ACC, vf01, vf02           nop
+    madda.xyzw ACC, vf01, vf02          nop
+    madd.xyzw vf03, vf01, vf02          nop
+    nop                                 sq.xyzw vf03, 59(vi00)
+    nop                                 mr32.xyzw vf03, vf03
+    nop                                 sq.xyzw vf03, 60(vi00)
+    nop                                 lq.xyzw vf03, 0(vi00)
+    add.xyzw vf05, vf03, vf02           sq.xyzw vf03, 61(vi00)
+    nop                                 sq.xyzw vf05, 62(vi00)
+    nop                                 lq.xyzw vf03, 0(vi00)
+    add.x vf03, vf00, vf00              nop
+    nop                                 sq.xyzw vf03, 63(vi00)
+    # Scalar I is raw lower-word data, visible only to the following pair.
+    nop                                 lq.xyzw vf01, 0(vi00)
+    nop                                 lq.xyzw vf02, 1(vi00)
+    sub.xyzw vf31, vf00, vf00            nop
+    nop                                 loi 2.0
+    addi.xyzw vf03, vf01, I             nop
+    nop                                 sq.xyzw vf03, 64(vi00)
+    subi.xyzw vf03, vf01, I             nop
+    nop                                 sq.xyzw vf03, 65(vi00)
+    muli.xyzw vf03, vf01, I             nop
+    nop                                 sq.xyzw vf03, 66(vi00)
+    mula.xyzw ACC, vf01, vf02           nop
+    maddi.xyzw vf03, vf01, I            nop
+    nop                                 sq.xyzw vf03, 67(vi00)
+    msubi.xyzw vf03, vf01, I            nop
+    nop                                 sq.xyzw vf03, 68(vi00)
+    addai.xyzw ACC, vf01, I             nop
+    madd.xyzw vf03, vf31, vf31          nop
+    nop                                 sq.xyzw vf03, 69(vi00)
+    subai.xyzw ACC, vf01, I             nop
+    madd.xyzw vf03, vf31, vf31          nop
+    nop                                 sq.xyzw vf03, 70(vi00)
+    mulai.xyzw ACC, vf01, I             nop
+    madd.xyzw vf03, vf31, vf31          nop
+    nop                                 sq.xyzw vf03, 71(vi00)
+    addai.xyzw ACC, vf01, I             nop
+    maddai.xyzw ACC, vf01, I            nop
+    madd.xyzw vf03, vf31, vf31          nop
+    nop                                 sq.xyzw vf03, 72(vi00)
+    addai.xyzw ACC, vf01, I             nop
+    msubai.xyzw ACC, vf01, I            nop
+    madd.xyzw vf03, vf31, vf31          nop
+    nop                                 sq.xyzw vf03, 73(vi00)
+    adda.xyzw ACC, vf01, vf02           nop
+    madd.xyzw vf03, vf31, vf31          nop
+    nop                                 sq.xyzw vf03, 74(vi00)
+    suba.xyzw ACC, vf01, vf02           nop
+    madd.xyzw vf03, vf31, vf31          nop
+    nop                                 sq.xyzw vf03, 75(vi00)
+    adda.xyzw ACC, vf01, vf02           nop
+    msub.xyzw vf03, vf01, vf02          nop
+    nop                                 sq.xyzw vf03, 76(vi00)
+    adda.xyzw ACC, vf01, vf02           nop
+    msuba.xyzw ACC, vf01, vf02          nop
+    madd.xyzw vf03, vf31, vf31          nop
+    nop                                 sq.xyzw vf03, 77(vi00)
+    adda.xyzw ACC, vf01, vf02           nop
+    maddx.xyzw vf03, vf01, vf02x        nop
+    nop                                 sq.xyzw vf03, 78(vi00)
+    adda.xyzw ACC, vf01, vf02           nop
+    maddy.xyzw vf03, vf01, vf02y        nop
+    nop                                 sq.xyzw vf03, 79(vi00)
+    adda.xyzw ACC, vf01, vf02           nop
+    maddz.xyzw vf03, vf01, vf02z        nop
+    nop                                 sq.xyzw vf03, 80(vi00)
+    adda.xyzw ACC, vf01, vf02           nop
+    maddw.xyzw vf03, vf01, vf02w        nop
+    nop                                 sq.xyzw vf03, 81(vi00)
+    adda.xyzw ACC, vf01, vf02           nop
+    msubx.xyzw vf03, vf01, vf02x        nop
+    nop                                 sq.xyzw vf03, 82(vi00)
+    adda.xyzw ACC, vf01, vf02           nop
+    msuby.xyzw vf03, vf01, vf02y        nop
+    nop                                 sq.xyzw vf03, 83(vi00)
+    adda.xyzw ACC, vf01, vf02           nop
+    msubz.xyzw vf03, vf01, vf02z        nop
+    nop                                 sq.xyzw vf03, 84(vi00)
+    adda.xyzw ACC, vf01, vf02           nop
+    msubw.xyzw vf03, vf01, vf02w        nop
+    nop                                 sq.xyzw vf03, 85(vi00)
+    addax.xyzw ACC, vf01, vf02x         nop
+    madd.xyzw vf03, vf31, vf31          nop
+    nop                                 sq.xyzw vf03, 86(vi00)
+    adday.xyzw ACC, vf01, vf02y         nop
+    madd.xyzw vf03, vf31, vf31          nop
+    nop                                 sq.xyzw vf03, 87(vi00)
+    addaz.xyzw ACC, vf01, vf02z         nop
+    madd.xyzw vf03, vf31, vf31          nop
+    nop                                 sq.xyzw vf03, 88(vi00)
+    addaw.xyzw ACC, vf01, vf02w         nop
+    madd.xyzw vf03, vf31, vf31          nop
+    nop                                 sq.xyzw vf03, 89(vi00)
+    subax.xyzw ACC, vf01, vf02x         nop
+    madd.xyzw vf03, vf31, vf31          nop
+    nop                                 sq.xyzw vf03, 90(vi00)
+    subay.xyzw ACC, vf01, vf02y         nop
+    madd.xyzw vf03, vf31, vf31          nop
+    nop                                 sq.xyzw vf03, 91(vi00)
+    subaz.xyzw ACC, vf01, vf02z         nop
+    madd.xyzw vf03, vf31, vf31          nop
+    nop                                 sq.xyzw vf03, 92(vi00)
+    subaw.xyzw ACC, vf01, vf02w         nop
+    madd.xyzw vf03, vf31, vf31          nop
+    nop                                 sq.xyzw vf03, 93(vi00)
+    mulax.xyzw ACC, vf01, vf02x         nop
+    madd.xyzw vf03, vf31, vf31          nop
+    nop                                 sq.xyzw vf03, 94(vi00)
+    mulay.xyzw ACC, vf01, vf02y         nop
+    madd.xyzw vf03, vf31, vf31          nop
+    nop                                 sq.xyzw vf03, 95(vi00)
+    mulaz.xyzw ACC, vf01, vf02z         nop
+    madd.xyzw vf03, vf31, vf31          nop
+    nop                                 sq.xyzw vf03, 96(vi00)
+    mulaw.xyzw ACC, vf01, vf02w         nop
+    madd.xyzw vf03, vf31, vf31          nop
+    nop                                 sq.xyzw vf03, 97(vi00)
+    adda.xyzw ACC, vf01, vf02           nop
+    maddax.xyzw ACC, vf01, vf02x        nop
+    madd.xyzw vf03, vf31, vf31          nop
+    nop                                 sq.xyzw vf03, 98(vi00)
+    adda.xyzw ACC, vf01, vf02           nop
+    madday.xyzw ACC, vf01, vf02y        nop
+    madd.xyzw vf03, vf31, vf31          nop
+    nop                                 sq.xyzw vf03, 99(vi00)
+    adda.xyzw ACC, vf01, vf02           nop
+    maddaz.xyzw ACC, vf01, vf02z        nop
+    madd.xyzw vf03, vf31, vf31          nop
+    nop                                 sq.xyzw vf03, 100(vi00)
+    adda.xyzw ACC, vf01, vf02           nop
+    maddaw.xyzw ACC, vf01, vf02w        nop
+    madd.xyzw vf03, vf31, vf31          nop
+    nop                                 sq.xyzw vf03, 101(vi00)
+    adda.xyzw ACC, vf01, vf02           nop
+    msubax.xyzw ACC, vf01, vf02x        nop
+    madd.xyzw vf03, vf31, vf31          nop
+    nop                                 sq.xyzw vf03, 102(vi00)
+    adda.xyzw ACC, vf01, vf02           nop
+    msubay.xyzw ACC, vf01, vf02y        nop
+    madd.xyzw vf03, vf31, vf31          nop
+    nop                                 sq.xyzw vf03, 103(vi00)
+    adda.xyzw ACC, vf01, vf02           nop
+    msubaz.xyzw ACC, vf01, vf02z        nop
+    madd.xyzw vf03, vf31, vf31          nop
+    nop                                 sq.xyzw vf03, 104(vi00)
+    adda.xyzw ACC, vf01, vf02           nop
+    msubaw.xyzw ACC, vf01, vf02w        nop
+    madd.xyzw vf03, vf31, vf31          nop
+    nop                                 sq.xyzw vf03, 105(vi00)
+    addi.xyzw vf03, vf01, I             loi 4.0
+    nop                                 sq.xyzw vf03, 106(vi00)
+    addi.xyzw vf03, vf01, I             nop
+    nop                                 sq.xyzw vf03, 107(vi00)
+    mula.xyzw ACC, vf01, vf02           nop
+    madda.xyzw ACC, vf01, vf02          nop
+    add.x vf03, vf00, vf00              nop
+    nop[E]                              nop
+    nop                                 nop
+arithmetic_end:

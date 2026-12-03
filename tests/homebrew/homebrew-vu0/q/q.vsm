@@ -1,0 +1,155 @@
+.vu
+.align 4
+.global q_start
+.global q_end
+q_start:
+    nop lq.xyzw vf01, 0(vi00)
+    nop lq.xyzw vf02, 1(vi00)
+    nop lq.xyzw vf03, 2(vi00)
+    nop nop
+    nop nop
+    nop nop
+    nop div Q, vf01x, vf02x
+    nop waitq
+    addq.xyzw vf07, vf03, Q nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 16(vi00)
+    subq.xyzw vf07, vf03, Q nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 17(vi00)
+    mulq.xyzw vf07, vf03, Q nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 18(vi00)
+    addaq.xyzw ACC, vf03, Q nop
+    maddx.xyzw vf07, vf00, vf00x nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 19(vi00)
+    subaq.xyzw ACC, vf03, Q nop
+    maddx.xyzw vf07, vf00, vf00x nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 20(vi00)
+    mulaq.xyzw ACC, vf03, Q nop
+    maddx.xyzw vf07, vf00, vf00x nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 21(vi00)
+    maddaq.xyzw ACC, vf03, Q nop
+    maddx.xyzw vf07, vf00, vf00x nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 22(vi00)
+    maddq.xyzw vf07, vf03, Q nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 23(vi00)
+    msubq.xyzw vf07, vf03, Q nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 24(vi00)
+    mulaq.xyzw ACC, vf03, Q nop
+    msubaq.xyzw ACC, vf03, Q nop
+    maddx.xyzw vf07, vf00, vf00x nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 25(vi00)
+    nop div Q, vf01y, vf02y
+    nop waitq
+    mulq.xyzw vf07, vf03, Q nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 26(vi00)
+    nop sqrt Q, vf02z
+    nop waitq
+    mulq.xyzw vf07, vf03, Q nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 27(vi00)
+    nop rsqrt Q, vf01z, vf02w
+    nop waitq
+    mulq.xyzw vf07, vf03, Q nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 28(vi00)
+    nop div Q, vf01y, vf02y
+    mulq.xyzw vf08, vf03, Q nop
+    addq.xyzw vf07, vf03, Q waitq
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf08, 29(vi00)
+    nop sq.xyzw vf07, 30(vi00)
+    mulq.xyzw vf07, vf03, Q div Q, vf01x, vf02x
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 31(vi00)
+    nop waitq
+    nop div Q, vf01y, vf02y
+    nop nop
+    nop nop
+    nop nop
+    nop nop
+    nop nop
+    nop nop
+    mulq.xyzw vf07, vf03, Q nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 32(vi00)
+    nop rsqrt Q, vf01z, vf02w
+    nop nop
+    nop nop
+    nop nop
+    nop nop
+    nop nop
+    nop nop
+    nop nop
+    nop nop
+    nop nop
+    nop nop
+    nop nop
+    nop nop
+    mulq.xyzw vf07, vf03, Q nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 33(vi00)
+    nop div Q, vf01y, vf02y
+    nop waitq
+    mulq.xz vf07, vf03, Q nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 34(vi00)
+    addw.x vf01, vf00, vf01w nop
+    nop nop
+    nop nop
+    nop nop
+    abs.x vf01, vf01 div Q, vf01x, vf02x
+    nop waitq
+    mulq.xyzw vf07, vf03, Q nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 35(vi00)
+    nop[E] nop
+    nop nop
+q_end:

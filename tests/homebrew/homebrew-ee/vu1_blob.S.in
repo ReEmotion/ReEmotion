@@ -1,0 +1,8 @@
+    .section .rodata.vu1, "a", @progbits
+    .balign 16
+    .globl vif_vu1_code_start
+vif_vu1_code_start:
+    .incbin "@VU1_BINARY@"
+    .globl vif_vu1_code_end
+vif_vu1_code_end:
+    .section .note.GNU-stack, "", @progbits

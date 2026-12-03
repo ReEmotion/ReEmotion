@@ -1,0 +1,4 @@
+reemotion_add_library(reemotion_ir ps2_ir.cpp ir_wire.cpp source_digest.cpp ir_text.cpp guest_image.cpp static_tlb.cpp)
+target_link_libraries(reemotion_ir PUBLIC reemotion_guest_image reemotion_ee_decode reemotion_elf reemotion_support PRIVATE crc32c)
+reemotion_add_library(reemotion_iop_ir iop_ir.cpp)
+target_link_libraries(reemotion_iop_ir PUBLIC reemotion_irx)

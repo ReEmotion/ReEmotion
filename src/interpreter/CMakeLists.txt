@@ -1,0 +1,8 @@
+reemotion_add_library(reemotion_ir_interpreter ee_interpreter.cpp memory.cpp)
+target_link_libraries(reemotion_ir_interpreter PUBLIC reemotion_ir reemotion_guest_image PRIVATE reemotion_cop1)
+reemotion_add_library(reemotion_vu_interpreter vu_interpreter.cpp)
+target_link_libraries(reemotion_vu_interpreter PUBLIC reemotion_vu_blocks)
+target_include_directories(reemotion_vu_interpreter PRIVATE "${PROJECT_SOURCE_DIR}/src/aot/stub")
+target_compile_options(reemotion_vu_interpreter PRIVATE -ffp-model=strict -ffp-contract=off)
+reemotion_add_library(reemotion_iop_interpreter iop_interpreter.cpp)
+target_include_directories(reemotion_iop_interpreter PRIVATE "${PROJECT_SOURCE_DIR}/src/aot/stub")

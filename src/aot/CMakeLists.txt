@@ -1,0 +1,19 @@
+reemotion_add_library(reemotion_elf ps2_elf.cpp)
+reemotion_add_library(reemotion_ee_program ee_discovery.cpp ee_program.cpp ee_program_wire.cpp ee_iso.cpp)
+target_link_libraries(reemotion_ee_program PUBLIC reemotion_ir PRIVATE reemotion_compiler_adt reemotion_support reemotion_iso_image)
+reemotion_add_library(reemotion_vu_discovery vu_discovery.cpp)
+target_link_libraries(reemotion_vu_discovery PUBLIC reemotion_ir reemotion_vu_blocks PRIVATE reemotion_compiler_adt)
+reemotion_add_library(reemotion_host_linker host_linker.cpp object_merge.cpp)
+target_link_libraries(reemotion_host_linker PUBLIC reemotion_guest_image reemotion_vu_blocks reemotion_iop_ir PRIVATE reemotion_compiler_adt)
+
+add_subdirectory(passes)
+add_subdirectory(template)
+add_subdirectory(stub)
+reemotion_add_library(reemotion_llvm_lowering llvm_lowering.cpp iop_lowering.cpp vu_lowering.cpp llvm_module.cpp region_partition.cpp host_target.cpp template/ee_stub.cpp object_codegen.cpp thin_codegen.cpp
+    "${REEMOTION_EE_STUB_HEADER}" "${REEMOTION_PACKAGE_BC}.h")
+add_dependencies(reemotion_llvm_lowering reemotion_stub_bitcode)
+target_include_directories(reemotion_llvm_lowering PRIVATE "${REEMOTION_EE_STUB_DIR}")
+target_include_directories(reemotion_llvm_lowering SYSTEM PRIVATE ${LLVM_INCLUDE_DIRS})
+target_compile_options(reemotion_llvm_lowering PRIVATE ${REEMOTION_LLVM_DEFINITIONS})
+target_link_libraries(reemotion_llvm_lowering PUBLIC reemotion_ir reemotion_iop_ir reemotion_vu_discovery reemotion_vu_blocks
+    PRIVATE reemotion_logging reemotion_host_linker reemotion_compiler_adt reemotion_aot_passes reemotion_cop1 reemotion_stub_template ${REEMOTION_LLVM_LIBRARIES})

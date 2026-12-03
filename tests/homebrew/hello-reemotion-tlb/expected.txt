@@ -1,0 +1,5 @@
+even actual=12345678 expected=12345678 PASS
+odd actual=89abcdef expected=89abcdef PASS
+second actual=76543210 expected=76543210 PASS
+scratchpad actual=10203040 expected=10203040 PASS
+! MMIO PASS

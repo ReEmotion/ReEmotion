@@ -1,0 +1,5 @@
+VU0.x actual=0x40c00000 expected=0x40c00000
+VU0.y actual=0x41000000 expected=0x41000000
+VU0.z actual=0x41200000 expected=0x41200000
+VU0.w actual=0x41400000 expected=0x41400000
+VU0 PASS

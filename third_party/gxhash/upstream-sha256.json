@@ -1,0 +1,9 @@
+{
+  "archive": "gxhash-cpp-20261028.tar.gz",
+  "archive_sha256": "bf8cd9d13be5bb5913567262eec378a2094be0caba754746709c4885095d68e5",
+  "upstream_revision": "5e00a497289d1c2f0ae07e5f956654c77f1cfc09",
+  "files": {
+    "include/gxhash.hpp": "abbf20d86da89eca7a002f6e04169defd8ee004ef7e2305007aa4fc0a98c75c3",
+    "LICENSE-gxhash": "1775b5819b22ff8b57fae313035b6256e87a0d1ee15c461259ec371278940728"
+  }
+}

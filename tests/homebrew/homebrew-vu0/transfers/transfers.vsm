@@ -1,0 +1,12 @@
+.vu
+.align 4
+.global transfers_start
+.global transfers_end
+transfers_start:
+    add.xyzw vf05, vf01, vf02 nop
+    nop nop
+    nop nop
+    nop nop
+    nop[e] nop
+    nop nop
+transfers_end:

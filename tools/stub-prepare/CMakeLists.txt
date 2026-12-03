@@ -1,0 +1,7 @@
+reemotion_add_library(reemotion_stub_preparation prepare.cpp)
+target_include_directories(reemotion_stub_preparation PRIVATE "${PROJECT_SOURCE_DIR}/src/aot")
+target_include_directories(reemotion_stub_preparation SYSTEM PRIVATE ${LLVM_INCLUDE_DIRS})
+target_compile_options(reemotion_stub_preparation PRIVATE ${REEMOTION_LLVM_DEFINITIONS})
+target_link_libraries(reemotion_stub_preparation PRIVATE reemotion_stub_template ${REEMOTION_LLVM_LIBRARIES})
+
+reemotion_add_tool(reemotion_stub_prepare reemotion-stub-prepare reemotion_stub_preparation)

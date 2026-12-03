@@ -1,0 +1,174 @@
+.vu
+.align 4
+.global upper_start
+.global upper_end
+upper_start:
+    nop lq.xyzw vf01, 0(vi00)
+    nop lq.xyzw vf02, 1(vi00)
+    nop lq.xyzw vf03, 2(vi00)
+    nop lq.xyzw vf04, 3(vi00)
+    nop lq.xyzw vf05, 4(vi00)
+    nop lq.xyzw vf06, 5(vi00)
+    nop nop
+    nop nop
+    nop nop
+    nop loi 2.0
+    abs.xyzw vf07, vf01 nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 16(vi00)
+    max.xyzw vf07, vf01, vf02 nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 17(vi00)
+    mini.xyzw vf07, vf01, vf02 nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 18(vi00)
+    maxx.xyzw vf07, vf01, vf02x nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 19(vi00)
+    maxy.xyzw vf07, vf01, vf02y nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 20(vi00)
+    maxz.xyzw vf07, vf01, vf02z nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 21(vi00)
+    maxw.xyzw vf07, vf01, vf02w nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 22(vi00)
+    minix.xyzw vf07, vf01, vf02x nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 23(vi00)
+    miniy.xyzw vf07, vf01, vf02y nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 24(vi00)
+    miniz.xyzw vf07, vf01, vf02z nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 25(vi00)
+    miniw.xyzw vf07, vf01, vf02w nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 26(vi00)
+    maxi.xyzw vf07, vf01, I nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 27(vi00)
+    minii.xyzw vf07, vf01, I nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 28(vi00)
+    ftoi0.xyzw vf07, vf04 nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 29(vi00)
+    ftoi4.xyzw vf07, vf04 nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 30(vi00)
+    ftoi12.xyzw vf07, vf04 nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 31(vi00)
+    ftoi15.xyzw vf07, vf04 nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 32(vi00)
+    itof0.xyzw vf07, vf03 nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 33(vi00)
+    itof4.xyzw vf07, vf03 nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 34(vi00)
+    itof12.xyzw vf07, vf03 nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 35(vi00)
+    itof15.xyzw vf07, vf03 nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 36(vi00)
+    nop move.xyzw vf07, vf01
+    nop nop
+    nop nop
+    nop nop
+    mula.xyzw ACC, vf00, vf00 nop
+    opmula.xyz ACC, vf01, vf02 nop
+    madd.xyz vf07, vf00, vf00 nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 37(vi00)
+    opmula.xyz ACC, vf01, vf02 nop
+    opmsub.xyz vf07, vf02, vf01 nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 38(vi00)
+    opmula.xyz ACC, vf01, vf02 nop
+    opmsub.xyz vf01, vf02, vf01 nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf01, 39(vi00)
+    nop lq.xyzw vf01, 0(vi00)
+    nop nop
+    nop nop
+    nop nop
+    nop move.xyzw vf07, vf02
+    nop nop
+    nop nop
+    nop nop
+    abs.xz vf07, vf01 nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 40(vi00)
+    abs.xyzw vf07, vf05 nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 41(vi00)
+    max.xyzw vf07, vf05, vf06 nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 42(vi00)
+    mini.xyzw vf07, vf05, vf06 nop
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf07, 43(vi00)
+    nop[E] nop
+    nop nop
+upper_end:

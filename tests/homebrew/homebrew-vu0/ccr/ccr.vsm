@@ -1,0 +1,25 @@
+.vu
+.align 4
+.global ccr_start
+.global ccr_end
+ccr_start:
+    nop nop
+    nop nop
+    nop mfir.xyzw vf01, vi01
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf01, 16(vi00)
+    nop mfir.xyzw vf02, vi15
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf02, 17(vi00)
+    nop rget.xyzw vf03, R
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf03, 18(vi00)
+    nop[e] nop
+    nop nop
+ccr_end:

@@ -1,0 +1,6 @@
+.section .rodata
+.balign 64
+.global iop_module_begin,iop_module_end
+iop_module_begin:
+.incbin "@CMAKE_CURRENT_BINARY_DIR@/server.irx"
+iop_module_end:

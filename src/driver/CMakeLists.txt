@@ -1,0 +1,25 @@
+reemotion_add_library(reemotion_cli_logging logging.cpp)
+target_link_libraries(reemotion_cli_logging PUBLIC reemotion_logging)
+
+reemotion_add_library(reemotion_elf_info_driver elf_info.cpp)
+target_link_libraries(reemotion_elf_info_driver PRIVATE reemotion_elf)
+
+reemotion_add_library(reemotion_disasm_driver disasm.cpp)
+target_link_libraries(reemotion_disasm_driver PRIVATE reemotion_elf reemotion_ee_decode)
+
+reemotion_add_library(reemotion_ir_driver ir.cpp)
+target_link_libraries(reemotion_ir_driver PRIVATE reemotion_ir reemotion_vu_discovery reemotion_ee_program reemotion_support)
+
+reemotion_add_library(reemotion_link_driver link.cpp)
+target_link_libraries(reemotion_link_driver PRIVATE reemotion_host_linker reemotion_support reemotion_ee_program reemotion_serial_runtime)
+
+reemotion_add_library(reemotion_run_driver run.cpp)
+target_link_libraries(reemotion_run_driver PUBLIC reemotion_launch_config PRIVATE reemotion_support reemotion_host_application)
+
+reemotion_add_library(reemotion_lower_driver lower.cpp)
+target_link_libraries(reemotion_lower_driver PUBLIC reemotion_llvm_lowering PRIVATE reemotion_support reemotion_ee_program)
+
+foreach(driver IN ITEMS elf_info disasm ir link run)
+    target_link_libraries(reemotion_${driver}_driver PRIVATE reemotion_logging)
+endforeach()
+target_link_libraries(reemotion_lower_driver PRIVATE reemotion_logging)

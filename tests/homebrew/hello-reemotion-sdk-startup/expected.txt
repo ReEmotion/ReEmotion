@@ -1,0 +1,107 @@
+SDK main entered actual=00000001 expected=00000001 PASS
+SDK MMI memset calls actual=000002a0 expected=000002a0 PASS
+SDK MMI memset failures actual=00000000 expected=00000000 PASS
+SDK argc actual=00000000 expected=00000000 PASS
+SDK argv actual=00000000 expected=00000000 PASS
+SDK argument bytes actual=00000001 expected=00000001 PASS
+SDK argv terminator actual=00000001 expected=00000001 PASS
+SDK libc argument forwarding actual=00000001 expected=00000001 PASS
+SDK root id actual=00000001 expected=00000001 PASS
+SDK root priority actual=00000001 expected=00000001 PASS
+SDK root query actual=00000001 expected=00000001 PASS
+SDK root query priority actual=00000001 expected=00000001 PASS
+SDK helper query actual=00000004 expected=00000004 PASS
+SDK helper wait actual=00000002 expected=00000002 PASS
+SDK helper semaphore actual=00000001 expected=00000001 PASS
+SDK helper waiters actual=00000001 expected=00000001 PASS
+SDK RAM actual=02000000 expected=02000000 PASS
+SDK interrupts enabled actual=00000001 expected=00000001 PASS
+SDK SIF receive armed actual=00000184 expected=00000184 PASS
+SDK SIF receive stopped actual=00000000 expected=00000000 PASS
+SDK SIF stop no peer actual=00000000 expected=00000000 PASS
+SDK SIF receive restarted actual=00000184 expected=00000184 PASS
+SDK timer enabled actual=00000001 expected=00000001 PASS
+SDK timer progress actual=00000001 expected=00000001 PASS
+SDK timer wraps actual=00000001 expected=00000001 PASS
+SDK timer monotonic actual=00000001 expected=00000001 PASS
+SDK alarm allocated actual=00000001 expected=00000001 PASS
+SDK alarm calls actual=00000003 expected=00000003 PASS
+SDK alarm id actual=00000001 expected=00000001 PASS
+SDK alarm argument actual=00000001 expected=00000001 PASS
+SDK alarm schedule actual=00000001 expected=00000001 PASS
+SDK alarm actual time actual=00000001 expected=00000001 PASS
+SDK alarm interrupt mask actual=00000001 expected=00000001 PASS
+SDK alarm interrupted PC actual=00000001 expected=00000001 PASS
+SDK alarm priority actual=00000001 expected=00000001 PASS
+SDK cancel allocated actual=00000001 expected=00000001 PASS
+SDK alarm cancel actual=00000000 expected=00000000 PASS
+SDK cancel elapsed actual=00000001 expected=00000001 PASS
+SDK cancelled calls actual=00000000 expected=00000000 PASS
+SDK idle semaphore actual=00000001 expected=00000001 PASS
+SDK idle signal alarm actual=00000001 expected=00000001 PASS
+SDK idle semaphore wake actual=00000001 expected=00000001 PASS
+SDK idle signal calls actual=00000001 expected=00000001 PASS
+SDK idle wake alarm actual=00000001 expected=00000001 PASS
+SDK idle thread wake actual=00000001 expected=00000001 PASS
+SDK idle wake calls actual=00000002 expected=00000002 PASS
+SDK release sema alarm actual=00000001 expected=00000001 PASS
+SDK release sema wait actual=ffffffff expected=ffffffff PASS
+SDK release sleep alarm actual=00000001 expected=00000001 PASS
+SDK release sleep wait actual=ffffffff expected=ffffffff PASS
+SDK release idle calls actual=00000004 expected=00000004 PASS
+SDK release interrupt result actual=00000001 expected=00000001 PASS
+SDK idle status queries actual=00000001 expected=00000001 PASS
+SDK idle priority actual=00000001 expected=00000001 PASS
+SDK idle interrupted PC actual=00000001 expected=00000001 PASS
+SDK retained stack actual=13579bdf expected=13579bdf PASS
+SDK idle semaphore delete actual=00000001 expected=00000001 PASS
+SDK suspend alarm actual=00000001 expected=00000001 PASS
+SDK suspend calls actual=00000002 expected=00000002 PASS
+SDK suspend helper and idle actual=00000001 expected=00000001 PASS
+SDK suspend priority actual=00000001 expected=00000001 PASS
+SDK suspend interrupted PC actual=00000001 expected=00000001 PASS
+SDK suspend retained stack actual=13579bdf expected=13579bdf PASS
+SDK suspend resumed actual=00000001 expected=00000001 PASS
+SDK delete allocated actual=00000001 expected=00000001 PASS
+SDK delete started actual=00000001 expected=00000001 PASS
+SDK delete absent actual=00000000 expected=00000000 PASS
+SDK delete argument actual=2468ace0 expected=2468ace0 PASS
+SDK delete no resume actual=00000000 expected=00000000 PASS
+SDK delete missing actual=00000001 expected=00000001 PASS
+SDK terminate allocated actual=00000001 expected=00000001 PASS
+SDK terminate started actual=00000001 expected=00000001 PASS
+SDK terminate result actual=00000001 expected=00000001 PASS
+SDK terminate dormant actual=00000010 expected=00000010 PASS
+SDK terminate no resume actual=00000000 expected=00000000 PASS
+SDK terminate deleted actual=00000001 expected=00000001 PASS
+SDK release allocated actual=00000001 expected=00000001 PASS
+SDK release started actual=00000001 expected=00000001 PASS
+SDK release result actual=00000001 expected=00000001 PASS
+SDK release wait result actual=ffffffff expected=ffffffff PASS
+SDK release local actual=cafebabe expected=cafebabe PASS
+SDK release dormant actual=00000010 expected=00000010 PASS
+SDK release deleted actual=00000001 expected=00000001 PASS
+SDK kernel alarm first actual=00000000 expected=00000000 PASS
+SDK kernel alarm second actual=00000001 expected=00000001 PASS
+SDK kernel alarm running actual=00000001 expected=00000001 PASS
+SDK kernel alarm interrupt cancel actual=00000001 expected=00000001 PASS
+SDK kernel alarm cancel actual=00000001 expected=00000001 PASS
+SDK kernel alarm missing actual=ffffffff expected=ffffffff PASS
+SDK kernel alarm interrupt missing actual=ffffffff expected=ffffffff PASS
+SDK kernel alarm stopped actual=00000000 expected=00000000 PASS
+SDK kernel alarm not delivered actual=00000000 expected=00000000 PASS
+SDK kernel dispatch allocated actual=00000000 expected=00000000 PASS
+SDK kernel dispatch calls actual=00000002 expected=00000002 PASS
+SDK kernel dispatch reschedule actual=00000001 expected=00000001 PASS
+SDK kernel idle semaphore actual=00000001 expected=00000001 PASS
+SDK kernel idle allocated actual=00000000 expected=00000000 PASS
+SDK kernel idle wake actual=00000001 expected=00000001 PASS
+SDK kernel idle calls actual=00000003 expected=00000003 PASS
+SDK kernel idle owner actual=00000001 expected=00000001 PASS
+SDK kernel dispatch arguments actual=00000001 expected=00000001 PASS
+SDK kernel dispatch user mode actual=00000001 expected=00000001 PASS
+SDK kernel dispatch return PC actual=00000001 expected=00000001 PASS
+SDK kernel dispatch GP actual=00000001 expected=00000001 PASS
+SDK kernel dispatch stopped actual=00000000 expected=00000000 PASS
+SDK kernel idle delete actual=00000001 expected=00000001 PASS
+SDK startup PASS

@@ -1,0 +1,117 @@
+.vu
+.align 4
+.global random_start
+.global random_end
+random_start:
+    nop rinit R, vf00w
+    nop lq.xyzw vf01, 0(vi00)
+    nop nop
+    nop nop
+    nop nop
+    nop rget.xyzw vf04, R
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf04, 16(vi00)
+    nop rinit R, vf01x
+    nop rget.xyzw vf04, R
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf04, 17(vi00)
+    nop rnext.xyzw vf04, R
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf04, 18(vi00)
+    nop rnext.xyzw vf04, R
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf04, 19(vi00)
+    nop rxor R, vf01z
+    nop rget.xyzw vf04, R
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf04, 20(vi00)
+    nop rnext.xyzw vf04, R
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf04, 21(vi00)
+    nop rinit R, vf01w
+    nop rget.xyzw vf04, R
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf04, 22(vi00)
+    nop rnext.xyzw vf04, R
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf04, 23(vi00)
+    nop rnext.xyzw vf00, R
+    nop rget.xyzw vf04, R
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf04, 24(vi00)
+    .word 0x8003043c, 0x000002ff
+    nop rget.xyzw vf04, R
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf04, 25(vi00)
+    nop move.xyzw vf03, vf00
+    nop nop
+    nop nop
+    nop nop
+    add.x vf03, vf00, vf00 rnext.xyzw vf03, R
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf03, 26(vi00)
+    nop rget.xyzw vf04, R
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf04, 27(vi00)
+    nop rget.xz vf03, R
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf03, 28(vi00)
+    add.x vf01, vf00, vf00 rinit R, vf01x
+    nop rget.xyzw vf04, R
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf04, 29(vi00)
+    add.z vf01, vf00, vf00 rxor R, vf01z
+    nop rget.xyzw vf04, R
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf04, 30(vi00)
+    nop rinit R, vf00w
+    nop rnext.xyzw vf04, R
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf04, 31(vi00)
+    nop rxor R, vf00w
+    nop rget.xyzw vf04, R
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf04, 32(vi00)
+    nop rinit R, vf01y
+    nop rget.xyzw vf04, R
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf04, 33(vi00)
+    nop[e] nop
+    nop nop
+random_end:

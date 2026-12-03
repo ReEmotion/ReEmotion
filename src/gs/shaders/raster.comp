@@ -1,0 +1,109 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+// Only canonical-memory aliases use this bounded, ordered path. Distinct
+// screen pixels may name the same word, so pixel interlock is insufficient.
+layout(local_size_x = 64) in;
+layout(std430, set = 0, binding = 0) coherent buffer Raw { uint raw[]; };
+layout(set = 0, binding = 1) uniform usampler2D textureImage[7];
+layout(std430, set = 0, binding = 3) readonly buffer Palette { uint clut[]; };
+layout(std430, set = 0, binding = 4) readonly buffer DrawState { uvec4 state[]; };
+layout(push_constant) uniform Params { uvec4 p[8]; } pc;
+const bool alphaControls = true, pipelineEffects = true, textureMips = true;
+#include "memory.glsl"
+#include "pixel.glsl"
+#include "source.glsl"
+
+vec4 vertexPosition(uint at) { return uintBitsToFloat(state[at]); }
+vec3 vertexSTQ(uint at) {
+  return vec3(uintBitsToFloat(state[at + 1u].zw), uintBitsToFloat(state[at + 2u].x));
+}
+bool triangle(uint at, ivec2 pixel, out vec3 weight) {
+  vec2 a = vertexPosition(at).xy, b = vertexPosition(at + 3u).xy,
+       c = vertexPosition(at + 6u).xy;
+  ivec2 vertices[3] = ivec2[3](ivec2(a * 16.0), ivec2(b * 16.0), ivec2(c * 16.0));
+  ivec2 ab = vertices[1] - vertices[0], ac = vertices[2] - vertices[0];
+  uvec2 determinant = edgeCross(ab, ac);
+  if (all(equal(determinant, uvec2(0)))) return false;
+  bool positive = int(determinant.y) >= 0;
+  // Subtract complete products before float conversion. A legal thin GS
+  // triangle can have determinant 1 with products larger than signed B32.
+  float area = edgeFloat(determinant);
+  for (uint e = 0u; e < 3u; ++e) {
+    ivec2 first = vertices[e], second = vertices[(e + 1u) % 3u];
+    ivec2 delta = positive ? second - first : first - second;
+    bool inclusive = delta.y < 0 || (delta.y == 0 && delta.x > 0);
+    if (!insideEdge(ivec4(first, second), pixel, positive, inclusive)) return false;
+  }
+  ivec2 ap = pixel * 16 - vertices[0];
+  float wb = edgeFloat(edgeCross(ap, ac)) / area;
+  float wc = edgeFloat(edgeCross(ab, ap)) / area;
+  weight = vec3(1.0 - wb - wc, wb, wc);
+  return true;
+}
+uint readWord(uvec3 location) {
+  return (raw[location.x] >> location.y) & gs_mask(location.z);
+}
+void writeWord(uvec3 location, uint value) {
+  uint mask = gs_mask(location.z) << location.y;
+  raw[location.x] = (raw[location.x] & ~mask) | ((value << location.y) & mask);
+}
+void main() {
+  // One invocation owns the primitive's row-major stream. Batches are bounded
+  // to 1024 candidate pixels with device barriers between them, never host waits.
+  if (gl_GlobalInvocationID.x != 0u) return;
+  uint record = pc.p[0].x;
+  uvec4 bounds = state[record], target = state[record + 1u], config = state[record + 2u];
+  uint first = pc.p[0].y & 0x3fffffu;
+  uint count = bounds.z * bounds.w;
+  for (uint id = first; id < min(first + 1024u, count); ++id) {
+    ivec2 pixel = ivec2(bounds.xy + uvec2(id % bounds.z, id / bounds.z));
+    uint at = record + 3u;
+    vec3 weights = vec3(1.0, 0.0, 0.0);
+    if (config.w >= 3u) {
+      at += (pc.p[0].y >> 22u) * 9u;
+      if (!triangle(at, pixel, weights)) {
+        if (config.w != 6u || !triangle(at + 9u, pixel, weights)) continue;
+        at += 9u;
+      }
+    }
+    vec4 position = vertexPosition(at);
+    vec4 color = unpackColor(state[at + 1u].x);
+    vec3 stq = vertexSTQ(at);
+    float delta = float(state[at + 1u].y - pc.p[7].x);
+    float fog = uintBitsToFloat(state[at + 2u].y);
+    vec2 uv = position.zw;
+    if (config.w >= 3u) {
+      // Relative interpolation preserves constant attributes exactly, including
+      // full unsigned B32 depths whose integer base never enters a float.
+      uv += weights.y * (vertexPosition(at + 3u).zw - uv) + weights.z * (vertexPosition(at + 6u).zw - uv);
+      color += weights.y * (unpackColor(state[at + 4u].x) - color) + weights.z * (unpackColor(state[at + 7u].x) - color);
+      stq += weights.y * (vertexSTQ(at + 3u) - stq) + weights.z * (vertexSTQ(at + 6u) - stq);
+      delta += weights.y * (float(state[at + 4u].y - pc.p[7].x) - delta) + weights.z * (float(state[at + 7u].y - pc.p[7].x) - delta);
+      fog += weights.y * (uintBitsToFloat(state[at + 5u].y) - fog) + weights.z * (uintBitsToFloat(state[at + 8u].y) - fog);
+    }
+    uvec4 source, extra;
+    uint sourceZ;
+    bool pass, aa;
+    if (!gs_source(pixel, color, uv, stq, delta, fog, source, sourceZ, pass, aa, extra)) continue;
+    uvec3 colorAt = gs_location(target.z, target.x, target.y, uvec2(pixel));
+    uint packed = readWord(colorAt);
+    if (colorAt.z == 16u) packed = gs_rgba16(packed);
+    uvec4 destination = uvec4(packed & 255u, (packed >> 8u) & 255u, (packed >> 16u) & 255u, packed >> 24u);
+    uvec3 depthAt = gs_location(config.x, target.w, target.y, uvec2(pixel));
+    uint oldZ = config.y != 0u ? readWord(depthAt) : 0u;
+    uvec4 result;
+    uint depthResult;
+    bool writeColor, writeDepth;
+    gs_destination(source, sourceZ, pass, aa, extra, pixel, destination, oldZ,
+                   result, depthResult, writeColor, writeDepth);
+    // The selected software scanline reference commits depth before color.
+    if (writeDepth) writeWord(depthAt, depthResult);
+    if (writeColor) {
+      packed = result.r | (result.g << 8u) | (result.b << 16u) | (result.a << 24u);
+      if (colorAt.z == 16u)
+        packed = (result.r >> 3u) | ((result.g >> 3u) << 5u) | ((result.b >> 3u) << 10u) | ((result.a >> 7u) << 15u);
+      writeWord(colorAt, packed);
+    }
+    memoryBarrierBuffer();
+  }
+}

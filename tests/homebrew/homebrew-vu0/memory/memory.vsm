@@ -1,0 +1,291 @@
+    .vu
+    .align 4
+    .global memory_start
+    .global memory_end
+memory_start:
+    nop lq.xyzw vf01, 0(vi00)
+    nop lq.xyzw vf02, 1(vi00)
+    nop nop
+    nop nop
+    nop nop
+    nop ilw.x vi01, 0(vi00)
+    nop nop
+    nop nop
+    nop nop
+    nop mfir.xyzw vf03, vi01
+    nop nop
+    nop nop
+    nop nop
+# ILW_X: literal serial expectation in cases.hpp.
+    nop sq.xyzw vf03, 16(vi00)
+    nop ilw.y vi01, 0(vi00)
+    nop nop
+    nop nop
+    nop nop
+    nop mfir.xyzw vf03, vi01
+    nop nop
+    nop nop
+    nop nop
+# ILW_Y: literal serial expectation in cases.hpp.
+    nop sq.xyzw vf03, 17(vi00)
+    nop ilw.z vi01, 0(vi00)
+    nop nop
+    nop nop
+    nop nop
+    nop mfir.xyzw vf03, vi01
+    nop nop
+    nop nop
+    nop nop
+# ILW_Z: literal serial expectation in cases.hpp.
+    nop sq.xyzw vf03, 18(vi00)
+    nop ilw.w vi01, 0(vi00)
+    nop nop
+    nop nop
+    nop nop
+    nop mfir.xyzw vf03, vi01
+    nop nop
+    nop nop
+    nop nop
+# ILW_W: literal serial expectation in cases.hpp.
+    nop sq.xyzw vf03, 19(vi00)
+    nop iaddiu vi02, vi00, 0
+    nop ilwr.w vi02, (vi02)
+    nop nop
+    nop nop
+    nop nop
+    nop mfir.xyzw vf03, vi02
+    nop nop
+    nop nop
+    nop nop
+# ILWR_ALIAS: literal serial expectation in cases.hpp.
+    nop sq.xyzw vf03, 20(vi00)
+    nop isubiu vi01, vi00, 1
+    nop isw.xyzw vi01, 250(vi00)
+    nop lq.xyzw vf03, 250(vi00)
+    nop nop
+    nop nop
+    nop nop
+# ISW_FULL: literal serial expectation in cases.hpp.
+    nop sq.xyzw vf03, 21(vi00)
+    nop isw.yz vi01, 251(vi00)
+    nop lq.xyzw vf03, 251(vi00)
+    nop nop
+    nop nop
+    nop nop
+# ISW_MASK: literal serial expectation in cases.hpp.
+    nop sq.xyzw vf03, 22(vi00)
+    nop iaddiu vi02, vi00, 250
+    nop isubiu vi01, vi00, 32767
+    nop iswr.xyzw vi01, (vi02)
+    nop lq.xyzw vf03, 250(vi00)
+    nop nop
+    nop nop
+    nop nop
+# ISWR_FULL: literal serial expectation in cases.hpp.
+    nop sq.xyzw vf03, 23(vi00)
+    nop isubiu vi01, vi00, 1
+    nop nop
+    nop nop
+    nop nop
+    nop mfir.xyzw vf03, vi01
+    nop nop
+    nop nop
+    nop nop
+# ISUBIU_ONE: literal serial expectation in cases.hpp.
+    nop sq.xyzw vf03, 24(vi00)
+    nop isubiu vi01, vi00, 32767
+    nop nop
+    nop nop
+    nop nop
+    nop mfir.xyzw vf03, vi01
+    nop nop
+    nop nop
+    nop nop
+# ISUBIU_MAX: literal serial expectation in cases.hpp.
+    nop sq.xyzw vf03, 25(vi00)
+    nop iaddiu vi02, vi00, 0
+    nop lqi.xyzw vf03, (vi02++)
+    nop nop
+    nop nop
+    nop nop
+# LQI_VALUE: literal serial expectation in cases.hpp.
+    nop sq.xyzw vf03, 26(vi00)
+    nop nop
+    nop nop
+    nop nop
+    nop mfir.xyzw vf03, vi02
+    nop nop
+    nop nop
+    nop nop
+# LQI_BASE: literal serial expectation in cases.hpp.
+    nop sq.xyzw vf03, 27(vi00)
+    nop iaddiu vi02, vi00, 2
+    nop lqd.xyzw vf03, (--vi02)
+    nop nop
+    nop nop
+    nop nop
+# LQD_VALUE: literal serial expectation in cases.hpp.
+    nop sq.xyzw vf03, 28(vi00)
+    nop nop
+    nop nop
+    nop nop
+    nop mfir.xyzw vf03, vi02
+    nop nop
+    nop nop
+    nop nop
+# LQD_BASE: literal serial expectation in cases.hpp.
+    nop sq.xyzw vf03, 29(vi00)
+    nop iaddiu vi02, vi00, 250
+    nop sqi.xyzw vf01, (vi02++)
+    nop lq.xyzw vf03, 250(vi00)
+    nop nop
+    nop nop
+    nop nop
+# SQI_VALUE: literal serial expectation in cases.hpp.
+    nop sq.xyzw vf03, 30(vi00)
+    nop nop
+    nop nop
+    nop nop
+    nop mfir.xyzw vf03, vi02
+    nop nop
+    nop nop
+    nop nop
+# SQI_BASE: literal serial expectation in cases.hpp.
+    nop sq.xyzw vf03, 31(vi00)
+    nop iaddiu vi02, vi00, 251
+    nop sqd.xyzw vf02, (--vi02)
+    nop lq.xyzw vf03, 250(vi00)
+    nop nop
+    nop nop
+    nop nop
+# SQD_VALUE: literal serial expectation in cases.hpp.
+    nop sq.xyzw vf03, 32(vi00)
+    nop nop
+    nop nop
+    nop nop
+    nop mfir.xyzw vf03, vi02
+    nop nop
+    nop nop
+    nop nop
+# SQD_BASE: literal serial expectation in cases.hpp.
+    nop sq.xyzw vf03, 33(vi00)
+    nop lqi.xyzw vf03, (vi00++)
+    nop nop
+    nop nop
+    nop nop
+# LQI_VI00: literal serial expectation in cases.hpp.
+    nop sq.xyzw vf03, 34(vi00)
+    nop lqd.xyzw vf03, (--vi00)
+    nop nop
+    nop nop
+    nop nop
+# LQD_VI00: literal serial expectation in cases.hpp.
+    nop sq.xyzw vf03, 35(vi00)
+    nop iaddiu vi02, vi00, 0
+    nop lqi.xyzw vf00, (vi02++)
+    nop nop
+    nop nop
+    nop nop
+    nop mfir.xyzw vf03, vi02
+    nop nop
+    nop nop
+    nop nop
+# LQI_VF00: literal serial expectation in cases.hpp.
+    nop sq.xyzw vf03, 36(vi00)
+    nop iaddiu vi02, vi00, 0
+    nop move.xyzw vf03, vf01
+    nop nop
+    nop nop
+    nop nop
+    add.x vf03, vf00, vf00 lqi.y vf03, (vi02++)
+    nop nop
+    nop nop
+    nop nop
+# LQI_UPPER_PRIORITY: literal serial expectation in cases.hpp.
+    nop sq.xyzw vf03, 37(vi00)
+    nop nop
+    nop nop
+    nop nop
+    nop mfir.xyzw vf03, vi02
+    nop nop
+    nop nop
+    nop nop
+# LQI_PRIORITY_BASE: literal serial expectation in cases.hpp.
+    nop sq.xyzw vf03, 38(vi00)
+    nop iaddiu vi02, vi00, 250
+    add.x vf01, vf00, vf00 sqi.xyzw vf01, (vi02++)
+    nop lq.xyzw vf03, 250(vi00)
+    nop nop
+    nop nop
+    nop nop
+# SQI_OLD_SOURCE: literal serial expectation in cases.hpp.
+    nop sq.xyzw vf03, 39(vi00)
+    nop lq.xyzw vf01, 0(vi00)
+    nop nop
+    nop nop
+    nop nop
+    nop sq.xyzw vf01, 255(vi00)
+    nop iaddiu vi02, vi00, 256
+    nop lqd.xyzw vf03, (--vi02)
+    nop nop
+    nop nop
+    nop nop
+# LQD_WRAP: literal serial expectation in cases.hpp.
+    nop sq.xyzw vf03, 40(vi00)
+    nop nop
+    nop nop
+    nop nop
+    nop mfir.xyzw vf03, vi02
+    nop nop
+    nop nop
+    nop nop
+# LQD_WRAP_BASE: literal serial expectation in cases.hpp.
+    nop sq.xyzw vf03, 41(vi00)
+    nop lqi.xyzw vf03, (vi02++)
+    nop nop
+    nop nop
+    nop nop
+# LQI_WRAP: literal serial expectation in cases.hpp.
+    nop sq.xyzw vf03, 42(vi00)
+    nop nop
+    nop nop
+    nop nop
+    nop mfir.xyzw vf03, vi02
+    nop nop
+    nop nop
+    nop nop
+# LQI_WRAP_BASE: literal serial expectation in cases.hpp.
+    nop sq.xyzw vf03, 43(vi00)
+# NOP | LQI with empty mask: VF03, VI02++.
+    .word 0x8003137c, 0x000002ff
+    nop nop
+    nop nop
+    nop nop
+    nop mfir.xyzw vf03, vi02
+    nop nop
+    nop nop
+    nop nop
+# LQI_EMPTY_BASE: literal serial expectation in cases.hpp.
+    nop sq.xyzw vf03, 44(vi00)
+    nop iaddiu vi02, vi00, 0
+# NOP | SQI with empty mask: VF03, VI02++.
+    .word 0x80021b7d, 0x000002ff
+    nop nop
+    nop nop
+    nop nop
+    nop mfir.xyzw vf03, vi02
+    nop nop
+    nop nop
+    nop nop
+# SQI_EMPTY_BASE: literal serial expectation in cases.hpp.
+    nop sq.xyzw vf03, 45(vi00)
+    nop isw.xyzw vi00, 250(vi00)
+    nop lq.xyzw vf03, 250(vi00)
+    nop nop
+    nop nop
+    nop nop
+# ISW_VI00: literal serial expectation in cases.hpp.
+    nop sq.xyzw vf03, 46(vi00)
+    nop[E] nop
+    nop nop
+memory_end:

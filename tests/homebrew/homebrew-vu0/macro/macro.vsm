@@ -1,0 +1,4 @@
+.vu
+.section .vutext, "ax"
+    nop[E] nop
+    nop nop

@@ -1,0 +1,2 @@
+reemotion_add_library(reemotion_host_loader host_loader.cpp)
+target_link_libraries(reemotion_host_loader PUBLIC reemotion_guest_image reemotion_vu_executor PRIVATE reemotion_support reemotion_logging reemotion_iop_ir)

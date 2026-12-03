@@ -1,0 +1,75 @@
+stack actual=00000001 expected=00000001 PASS
+argc actual=00000000 expected=00000000 PASS
+argv terminator actual=00000000 expected=00000000 PASS
+heap automatic actual=01fdf000 expected=01fdf000 PASS
+RAM bytes actual=02000000 expected=02000000 PASS
+heap explicit actual=00001000 expected=00001000 PASS
+heap restored actual=01fdf000 expected=01fdf000 PASS
+SDK semaphore create actual=00000001 expected=00000001 PASS
+SDK semaphore initial actual=00000001 expected=00000001 PASS
+SDK semaphore empty actual=ffffffff expected=ffffffff PASS
+SDK semaphore delete actual=00000001 expected=00000001 PASS
+SDK priority0 create actual=00000002 expected=00000002 PASS
+SDK priority0 start actual=00000002 expected=00000002 PASS
+SDK root priority actual=00000000 expected=00000000 PASS
+SDK child result actual=00013579 expected=00013579 PASS
+SDK child delete actual=00000002 expected=00000002 PASS
+SDK priority0 restore actual=00000001 expected=00000001 PASS
+OSD default actual=00012010 expected=00012010 PASS
+OSD probe actual=00012010 expected=00012010 PASS
+OSD changed actual=ffe2201d expected=ffe2201d PASS
+OSD restored actual=00012010 expected=00012010 PASS
+INTC first actual=00000001 expected=00000001 PASS
+INTC second actual=00000002 expected=00000002 PASS
+INTC enable actual=00000001 expected=00000001 PASS
+INTC enabled actual=00000000 expected=00000000 PASS
+INTC mask actual=00000800 expected=00000800 PASS
+INTC disable actual=00000001 expected=00000001 PASS
+INTC disabled actual=00000000 expected=00000000 PASS
+INTC remove first actual=00000001 expected=00000001 PASS
+INTC remove second actual=00000000 expected=00000000 PASS
+DMAC first actual=00000001 expected=00000001 PASS
+DMAC second actual=00000002 expected=00000002 PASS
+DMAC invalid actual=ffffffff expected=ffffffff PASS
+DMAC enable actual=00000001 expected=00000001 PASS
+DMAC enabled actual=00000000 expected=00000000 PASS
+DMAC mask actual=00200000 expected=00200000 PASS
+DMAC disable actual=00000001 expected=00000001 PASS
+DMAC disabled actual=00000000 expected=00000000 PASS
+DMAC mask cleared actual=00000000 expected=00000000 PASS
+DMAC wrong remove actual=ffffffff expected=ffffffff PASS
+DMAC remove first actual=00000001 expected=00000001 PASS
+DMAC remove second actual=00000000 expected=00000000 PASS
+SIF peer flags actual=00000000 expected=00000000 PASS
+SIF local address set actual=00000000 expected=00000000 PASS
+SIF local address actual=12345670 expected=12345670 PASS
+SIF local MMIO actual=12345670 expected=12345670 PASS
+SIF local MMIO write actual=80002000 expected=80002000 PASS
+SIF local flags actual=00030000 expected=00030000 PASS
+SIF absent peer actual=00000000 expected=00000000 PASS
+SIF SYSREG sub initial actual=00000000 expected=00000000 PASS
+SIF SYSREG sub set actual=00000000 expected=00000000 PASS
+SIF SYSREG sub actual=87654321 expected=87654321 PASS
+SIF SYSREG main actual=13579bdf expected=13579bdf PASS
+SIF SYSREG RPC initial actual=00000000 expected=00000000 PASS
+SIF SYSREG RPC actual=00000001 expected=00000001 PASS
+SIF SYSREG no peer boot actual=00000000 expected=00000000 PASS
+SIF receive armed actual=00000184 expected=00000184 PASS
+SIF receive waiting actual=00000000 expected=00000000 PASS
+SIF interrupt rearm actual=00000184 expected=00000184 PASS
+SIF receive stopped actual=00000084 expected=00000084 PASS
+SIF stop no completion actual=00000000 expected=00000000 PASS
+SIF stop repeated actual=00000084 expected=00000084 PASS
+SIF receive restarted actual=00000184 expected=00000184 PASS
+SIF receive no boot actual=00000000 expected=00000000 PASS
+kernel Copy install actual=00000000 expected=00000000 PASS
+kernel Copy actual=00000000 expected=00000000 PASS
+kernel copied word actual=03e00008 expected=03e00008 PASS
+kernel lookup install actual=00000000 expected=00000000 PASS
+kernel lookup actual=0000002a expected=0000002a PASS
+kernel lookup clear actual=00000000 expected=00000000 PASS
+HLE COP0 controls actual=10020c01 expected=10020c01 PASS
+SetT2 user mode actual=00000010 expected=00000010 PASS
+kernel timer read actual=000004d2 expected=000004d2 PASS
+user DI actual=00000000 expected=00000000 PASS
+user EI actual=00000001 expected=00000001 PASS

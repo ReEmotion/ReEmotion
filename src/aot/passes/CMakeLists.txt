@@ -1,0 +1,5 @@
+reemotion_add_library(reemotion_aot_passes pipeline.cpp ee_vector_call_pass.cpp ee_quota_fast_path_pass.cpp iop_quota_pass.cpp ee_return_target_pass.cpp ee_integer_pass.cpp ee_memory_pass.cpp ee_wait_loop_pass.cpp ee_bitstream_pass.cpp profiling_pass.cpp ee_thread_pass.cpp ee_syscall_pass.cpp ee_indirect_target_pass.cpp)
+target_include_directories(reemotion_aot_passes SYSTEM PRIVATE ${LLVM_INCLUDE_DIRS})
+target_compile_options(reemotion_aot_passes PRIVATE ${REEMOTION_LLVM_DEFINITIONS})
+target_link_libraries(reemotion_aot_passes PUBLIC reemotion_guest_image reemotion_ee_decode
+    PRIVATE reemotion_compiler_adt reemotion_logging ${REEMOTION_LLVM_LIBRARIES})

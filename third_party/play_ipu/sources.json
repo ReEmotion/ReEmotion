@@ -1,0 +1,19 @@
+{
+  "play": "16e908706f5f172eb6deb936276fcb43b3d52e09",
+  "framework": "587f278917acc0026bf5fc34b39f995fc26bd015",
+  "files": [
+    "Source/ee/IPU_DmVectorTable.cpp",
+    "Source/ee/IPU_MacroblockAddressIncrementTable.cpp",
+    "Source/ee/IPU_MacroblockTypeBTable.cpp",
+    "Source/ee/IPU_MacroblockTypeITable.cpp",
+    "Source/ee/IPU_MacroblockTypePTable.cpp",
+    "Source/ee/IPU_MotionCodeTable.cpp",
+    "deps/Framework/src/mpeg2/CodedBlockPatternTable.cpp",
+    "deps/Framework/src/mpeg2/DcSizeChrominanceTable.cpp",
+    "deps/Framework/src/mpeg2/DcSizeLuminanceTable.cpp",
+    "deps/Framework/src/mpeg2/DctCoefficientTable0.cpp",
+    "deps/Framework/src/mpeg2/DctCoefficientTable1.cpp",
+    "deps/Framework/src/mpeg2/InverseScanTable.cpp"
+  ],
+  "adapted_state_machine": "Source/ee/IPU.cpp: BDEC/IDEC/ReadDct/ReadDcDiff and dequantisation; no IEEE1180.cpp"
+}
