@@ -42,7 +42,7 @@ ReEmotion is under active development. It already runs homebrew and reaches inte
 | **Graphics (GS / Vulkan)** | Hardware Vulkan renderer with textures, palettes, depth buffers, and deinterlacing | Software renderer, hardware-exact edge cases, wide game compatibility |
 | **Discs & Memory Cards** | Read-only ISO9660 disc images (`--iso`), two 8 MiB PCSX2-compatible memory cards (`Mcd001.ps2`, `Mcd002.ps2`) | Full physical disc / TOC support, additional peripherals |
 | **Input, Video & Audio** | DualShock 2 keyboard input, MPEG video playback, SPU2 audio via SDL2, pause/resume | Complete SPU2 effects/features, hardware timing precision, full-speed video target |
-| **Platforms** | Tested and validated on Linux `x86_64`; `aarch64` AOT code generation | On-device RK3566 runtime testing and performance tuning |
+| **Platforms** | Tested and validated on Linux `x86_64`; `aarch64` AOT code generation | On-device AArch64 runtime testing and performance tuning |
 
 ## Requirements
 
