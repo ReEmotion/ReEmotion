@@ -1,8 +1,8 @@
 # ReEmotion
 
-ReEmotion is an independent PlayStation 2 emulator written in C++20, designed with low-power **AArch64 devices** (such as **RK3566** handhelds and SBCs) in mind.
+ReEmotion is an independent ahead-of-time (AOT) recompiler designed to **natively run PlayStation 2 games**, with low-power **AArch64 devices** in mind.
 
-Rather than compiling everything on the fly on a constrained device, ReEmotion is built around **offline Ahead-of-Time (AOT) compilation**: an offline **LLVM** compiler translates PS2 games and homebrew into native host executables ahead of time, while the runtime stays small and lightweight with **no LLVM dependency**. It also includes a built-in high-level OS layer (no PS2 BIOS dump required), a hardware Vulkan graphics backend, and an interpreter fallback that automatically records newly discovered dynamic code for later recompilation.
+Rather than relying on on-the-fly JIT compilation on a constrained device, ReEmotion compiles PS2 games and homebrew **ahead of time** using an offline **LLVM** compiler into native host executables, with **no LLVM dependency** when running. It also includes a built-in high-level OS layer (no PS2 BIOS dump required), a hardware Vulkan graphics backend, and an interpreter fallback that automatically records newly discovered dynamic code for later recompilation.
 
 ## How It Works
 
@@ -18,28 +18,11 @@ Rather than compiling everything on the fly on a constrained device, ReEmotion i
 3. **Dynamic Code Capture**:
    - Any uncompiled PS2 code reached by the interpreter is automatically saved beside the package, so the next offline AOT build can pick it up and compile it natively too.
 
-### Custom LLVM Optimization Passes
-
-On top of standard LLVM `-O2`/`-O3` optimizations, ReEmotion runs a suite of PS2-specific LLVM passes in [`src/aot/passes/`](src/aot/passes/) tailored for ahead-of-time emulation performance:
-
-| Optimization Pass | What It Does |
-| --- | --- |
-| **Memory Access Specialization** | Proves constant and bounded memory addresses against the PS2 memory map, replacing dynamic address-translation helpers with direct native loads and stores. |
-| **Code-Page Guard Specialization** | Specializes self-modifying/overlay code checks per page range so hot code avoids redundant validation overhead. |
-| **Indirect Branch & Return Prediction** | Discovers likely indirect jump targets and function return sites ahead of time, keeping control flow inside native code instead of falling back to a generic dispatcher. |
-| **Thread Entry Discovery** | Traces startup code to discover guest thread entry points ahead of time so spawned PS2 threads run compiled native code immediately. |
-| **Syscall Specialization** | Resolves constant PS2 syscall IDs via dataflow analysis and replaces generic syscall dispatch with direct calls to specialized HLE handlers. |
-| **Integer Instruction Specialization** | Specializes EE integer multiply/divide and `HI`/`LO` register sequences into cleaner inline LLVM IR. |
-| **Passive Wait-Loop Acceleration** | Detects provably passive hardware polling loops (VBlank, interrupt, and IPU busy-waits) and advances device events directly instead of spinning the host CPU. |
-| **Bitstream Refill Recognition** | Recognizes hot bitstream-refill loops used in media decoding and lowers them to a fast native helper while preserving cycle accounting. |
-| **Compile-Time Cycle Budgeting** | Pre-computes block-level EE/IOP cycle costs at compile time and splits budget checks into an inlineable fast path and a cold boundary path. |
-| **Vector-Register Call Preservation** | Generates vector-preserving wrappers for cold guard calls inside hot loops on `x86_64` and `aarch64`, avoiding unnecessary SIMD register spills. |
-
 ## Runtime Architecture
 
 ![Multi-Thread Architecture Designed for Quad-Core SoCs](doc/assets/runtime-architecture.svg)
 
-ReEmotion splits the emulated console across dedicated threads designed to fit comfortably on a quad-core processor:
+ReEmotion splits PS2 execution across dedicated threads designed to fit comfortably on a quad-core processor:
 
 - **Core 1 — Display & Input (Main Thread)**: Runs the SDL2 window, keyboard-to-DualShock 2 input, PS2 graphics command decoding, and hardware Vulkan rendering with deinterlacing.
 - **Core 2 — Main CPU & System**: Runs the PlayStation 2 Emotion Engine (EE), the built-in HLE OS (no BIOS file needed), the I/O Processor (IOP), ISO9660 disc loading, memory cards, MPEG video decoding, and SPU2 audio output via SDL2.
@@ -48,7 +31,7 @@ ReEmotion splits the emulated console across dedicated threads designed to fit c
 
 ## Current Status
 
-ReEmotion is under active development. It already runs homebrew and reaches interactive menus, dialogue scenes, and video cutscenes in tested titles, but it is **not yet a general-purpose PS2 emulator for the full commercial library**.
+ReEmotion is under active development. It already runs homebrew and reaches interactive menus, dialogue scenes, and video cutscenes in tested titles, but it is **not yet ready to run the full commercial PS2 library**.
 
 | Component | What Works Today | Still in Progress |
 | --- | --- | --- |
@@ -57,9 +40,9 @@ ReEmotion is under active development. It already runs homebrew and reaches inte
 | **I/O Processor (IOP)** | Offline AOT + R3000A interpreter, real PS2 IRX driver loading, EE/IOP RPC communication | Original IOP kernel boot, broader proprietary driver/hardware coverage |
 | **Vector Units (VU0 / VU1)** | VU0 interpreter + AOT compilation; independent VU1 worker thread with geometry streaming | Cycle-accurate VU/graphics timing, lightweight VU JIT |
 | **Graphics (GS / Vulkan)** | Hardware Vulkan renderer with textures, palettes, depth buffers, and deinterlacing | Software renderer, hardware-exact edge cases, wide game compatibility |
-| **Discs & Memory Cards** | Read-only ISO9660 disc images (`--iso`), two 8 MiB PCSX2-compatible memory cards (`Mcd001.ps2`, `Mcd002.ps2`) | Full physical disc / TOC emulation, additional peripherals |
+| **Discs & Memory Cards** | Read-only ISO9660 disc images (`--iso`), two 8 MiB PCSX2-compatible memory cards (`Mcd001.ps2`, `Mcd002.ps2`) | Full physical disc / TOC support, additional peripherals |
 | **Input, Video & Audio** | DualShock 2 keyboard input, MPEG video playback, SPU2 audio via SDL2, pause/resume | Complete SPU2 effects/features, hardware timing precision, full-speed video target |
-| **Platforms** | Tested and validated on Linux `x86_64`; `aarch64` AOT code generation | On-device RK3566 runtime testing and performance tuning |
+| **Platforms** | Tested and validated on Linux `x86_64`; `aarch64` AOT code generation | On-device AArch64 runtime testing and performance tuning |
 
 ## Requirements
 
@@ -166,6 +149,8 @@ ReEmotion/
 └── third_party/          # Vendored libraries & license notices
 ```
 
-## Third-Party Notices
+## License
 
-Vendored libraries (LZ4, GxHash, and BSD-licensed Play! ISO9660/SPU2/IPU subsets) and their licenses are listed in [third_party/README.md](third_party/README.md).
+ReEmotion is licensed under the [MIT License](LICENSE).
+
+Vendored third-party libraries (LZ4, GxHash, and BSD-licensed Play! ISO9660/SPU2/IPU subsets) retain their respective licenses; see [third_party/README.md](third_party/README.md) for details.
