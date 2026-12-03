@@ -1,6 +1,6 @@
 # ReEmotion
 
-ReEmotion is an independent ahead-of-time (AOT) recompiler designed to **natively run PlayStation 2 games**, with low-power **AArch64 devices** (such as **RK3566** handhelds and SBCs) in mind.
+ReEmotion is an independent ahead-of-time (AOT) recompiler designed to **natively run PlayStation 2 games**, with low-power **AArch64 devices** in mind.
 
 Rather than relying on on-the-fly JIT compilation on a constrained device, ReEmotion compiles PS2 games and homebrew **ahead of time** using an offline **LLVM** compiler into native host executables, with **no LLVM dependency** when running. It also includes a built-in high-level OS layer (no PS2 BIOS dump required), a hardware Vulkan graphics backend, and an interpreter fallback that automatically records newly discovered dynamic code for later recompilation.
 
